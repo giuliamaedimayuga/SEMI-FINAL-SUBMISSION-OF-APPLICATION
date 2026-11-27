@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal of Canaman - Events &amp; Announcements</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/announcements.css" />
+</head>
+<body>
+
+  <!-- Shared 240px Fixed Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="brand-seal">
+          <img src="canaman logo.png" alt="Municipal of Canaman Logo" />
+        </div>
+        <div>
+          <p class="brand-title">Municipal of Canaman</p>
+          <p class="brand-sub">Operations portal</p>
+        </div>
+      </a>
+
+      <p class="workspace-label">Workspace</p>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Home</span>
+          </span>
+        </a>
+
+        <a href="announcements.html" class="nav-item active">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Events &amp; Announcement</span>
+          </span>
+          <span class="active-dot"></span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Requests</span>
+          </span>
+        </a>
+
+        <a href="officials.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Officials</span>
+          </span>
+        </a>
+
+        <a href="residents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Residents</span>
+          </span>
+        </a>
+
+        <a href="payments.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payments</span>
+          </span>
+        </a>
+
+        <a href="reports.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reports</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Received Documents</span>
+          </span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-area">
+    <!-- Top Header Row -->
+    <div class="header-row">
+      <div>
+        <p class="breadcrumb-kicker">Communications / Events &amp; Announcements</p>
+        <h1 class="page-title">Events &amp; announcements</h1>
+        <p class="page-sub">Publish municipal advisories, manage barangay schedules, and control module permissions.</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="user-pill-chip">
+          <div class="user-chip-avatar" id="headerUserInitials">MA</div>
+          <div>
+            <p class="user-chip-name" id="headerUserName">Municipal Administrator</p>
+            <p class="user-chip-role" id="headerUserRole">Administrator</p>
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="btnNewAnnouncement" onclick="openAnnouncementModal()">+ Post announcement</button>
+      </div>
+    </div>
+
+    <!-- Hero Banner with Live Photo Picker -->
+    <section class="hero-banner" id="announcementsHeroBanner">
+      <div class="hero-content">
+        <p class="hero-eyebrow">MUNICIPAL PUBLIC INFORMATION &amp; GOVERNANCE</p>
+        <h2 class="hero-title">Manage public advisories, community events, access permissions and records</h2>
+      </div>
+
+      <div class="hero-banner-actions">
+        <input type="file" id="bannerPhotoInput" accept="image/*" style="display: none;" onchange="changeHeroBannerPhoto(this)" />
+        <button type="button" class="btn-banner-upload" onclick="document.getElementById('bannerPhotoInput').click()">
+          Change Banner Photo
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 Summary KPI Stat Cards -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <p class="stat-label">Published Advisories</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="publishedPostsCount">3</span>
+          <span class="stat-note text-green" id="pendingPostsNote">1 awaiting approval</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Users with Access</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="usersWithAccessCount">142</span>
+          <span class="stat-note">across 6 active roles</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">System Actions Today</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="eventsSystemActionsCount">238</span>
+          <span class="stat-note">logged in audit trail</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Archived Records</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="eventsArchivedCount">1,980</span>
+          <span class="stat-note">180-day retention policy</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Events & Announcements Board -->
+    <section class="table-card">
+      <div class="table-header-bar">
+        <div>
+          <h2 class="table-title">Municipal events &amp; public advisories</h2>
+          <p class="table-sub" id="postsTableSubtitle">Live notices visible across resident and operations portals</p>
+        </div>
+
+        <div class="filter-controls">
+          <input
+            type="text"
+            id="eventsSearchInput"
+            class="search-input"
+            placeholder="Search events, announcements..."
+            oninput="renderAnnouncementsPage()"
+          />
+          <select id="eventsStatusFilter" class="filter-select" onchange="renderAnnouncementsPage()">
+            <option value="ALL">All statuses</option>
+            <option value="Published">Published</option>
+            <option value="Pending Approval">Pending Approval</option>
+            <option value="Archived">Archived</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Title &amp; Summary</th>
+              <th>Category</th>
+              <th>Target Barangay</th>
+              <th>Schedule / Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="announcementsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Role Permission Matrix -->
+    <section class="table-card">
+      <div class="table-header-bar">
+        <div>
+          <h2 class="table-title">Role Permission Matrix</h2>
+          <p class="table-sub">Capabilities per role for Events &amp; Announcements (click Edit Permissions to toggle access)</p>
+        </div>
+        <button type="button" id="btnEditPermissions" class="btn-outline" onclick="toggleEditPermissions()">Edit Permissions</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="matrix-table" id="rolePermissionMatrixTable">
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Create</th>
+              <th>Approve</th>
+              <th>Publish</th>
+              <th>Attendance</th>
+              <th>View Only</th>
+            </tr>
+          </thead>
+          <tbody id="permissionMatrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom Two-Column Grid: System Activity Log & Records Maintenance -->
+    <section class="bottom-grid">
+      <!-- System Activity Log -->
+      <div class="table-card" style="margin-bottom:0;">
+        <div class="table-header-bar">
+          <div>
+            <h2 class="table-title">System Activity Log</h2>
+            <p class="table-sub">Recent actions across the Events &amp; Announcements module</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="eventsActivityLogTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>User</th>
+                <th>Role</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="activityLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Records Maintenance -->
+      <div class="table-card" style="margin-bottom:0;">
+        <div class="table-header-bar">
+          <div>
+            <h2 class="table-title">Records Maintenance</h2>
+            <p class="table-sub">Retention policy: archive after 180 days</p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table id="eventsMaintenanceTable">
+            <thead>
+              <tr>
+                <th style="width:32px;"><input type="checkbox" id="selectAllMaintenance" onchange="toggleSelectAllMaintenance(this)" /></th>
+                <th>Event / Post</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="maintenanceTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="maintenance-footer">
+          <button type="button" id="btnArchiveSelected" class="btn-primary" onclick="archiveSelectedMaintenance()">Archive Selected</button>
+          <button type="button" id="btnDeletePermanently" class="btn-danger-outline" onclick="deleteSelectedMaintenance()">Delete Permanently</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create New Event / Announcement Modal -->
+  <div class="modal-backdrop" id="announcementModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">Post Event or Municipal Announcement</h3>
+          <p class="modal-sub">Publish an advisory or schedule a barangay event for Canaman residents.</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeAnnouncementModal()">&times;</button>
+      </div>
+
+      <form id="announcementForm">
+        <div class="f-group">
+          <label class="f-label" for="annTitle">Headline / Event title *</label>
+          <input type="text" id="annTitle" class="f-control" placeholder="e.g. Free Medical &amp; Dental Mission at Brgy. Baras" required />
+        </div>
+
+        <div class="fields-2col">
+          <div class="f-group">
+            <label class="f-label" for="annCategory">Category *</label>
+            <select id="annCategory" class="f-control">
+              <option value="Health Advisory">Health Advisory</option>
+              <option value="Community Event">Community Event</option>
+              <option value="Public Notice">Public Notice</option>
+              <option value="Disaster Preparedness">Disaster Preparedness</option>
+              <option value="Youth &amp; Sports">Youth &amp; Sports</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="annBarangay">Target Barangay *</label>
+            <select id="annBarangay" class="f-control">
+              <option value="All 24 Barangays">All 24 Barangays</option>
+              <option value="Baras">Brgy. Baras</option>
+              <option value="Del Rosario">Brgy. Del Rosario</option>
+              <option value="Dinaga">Brgy. Dinaga</option>
+              <option value="Fundado">Brgy. Fundado</option>
+              <option value="Haring">Brgy. Haring</option>
+              <option value="San Vicente">Brgy. San Vicente</option>
+              <option value="Santa Cruz">Brgy. Santa Cruz</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fields-2col">
+          <div class="f-group">
+            <label class="f-label" for="annDate">Schedule / Event date *</label>
+            <input type="date" id="annDate" class="f-control" value="2026-12-05" required />
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="annStatus">Initial status *</label>
+            <select id="annStatus" class="f-control">
+              <option value="Published">Published immediately</option>
+              <option value="Pending Approval">Submit for Official Approval</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="annDetails">Announcement details *</label>
+          <textarea id="annDetails" class="f-control" rows="3" placeholder="Provide venue, time, requirements, or advisory instructions..." required></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" onclick="closeAnnouncementModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Publish Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ANN_STORAGE_KEY = 'erequest_announcements_v1';
+    const PERM_STORAGE_KEY = 'erequest_ann_permissions_v1';
+    const LOG_STORAGE_KEY = 'erequest_ann_activity_log_v1';
+    const MAINT_STORAGE_KEY = 'erequest_ann_maintenance_v1';
+    const STATS_STORAGE_KEY = 'erequest_ann_stats_v1';
+    const BANNER_STORAGE_KEY = 'erequest_announcements_banner_v1';
+
+    let isEditingPermissions = false;
+
+    const DEFAULT_ANNOUNCEMENTS = [
+      {
+        id: 'ANN-2026-041',
+        title: 'Dengue Prevention & Clean-Up Drive Advisory',
+        summary: '4-O’Clock Habit inspection and fogging schedule across riverside barangays.',
+        category: 'Health Advisory',
+        barangay: 'All 24 Barangays',
+        date: 'Nov 28, 2026',
+        status: 'Published',
+        author: 'Kap. A. Villanueva'
+      },
+      {
+        id: 'ANN-2026-042',
+        title: 'Free Blood Pressure & Senior Wellness Check',
+        summary: 'Walk-in vital signs screening and maintenance medicine distribution at Municipal Hall.',
+        category: 'Community Event',
+        barangay: 'Baras',
+        date: 'Dec 02, 2026',
+        status: 'Pending Approval',
+        author: 'K. Dela Cruz'
+      },
+      {
+        id: 'ANN-2026-040',
+        title: 'Business Permit Renewal Early-Bird Schedule',
+        summary: 'BPLO one-stop-shop counter schedule and documentary checklist for 2027 renewals.',
+        category: 'Public Notice',
+        barangay: 'All 24 Barangays',
+        date: 'Dec 10, 2026',
+        status: 'Published',
+        author: 'Municipal Administrator'
+      }
+    ];
+
+    const DEFAULT_PERMISSIONS = [
+      { role: 'Resident', create: '—', approve: '—', publish: '—', attendance: '—', viewOnly: 'Yes' },
+      { role: 'Barangay Staff', create: 'Yes', approve: '—', publish: 'On approval', attendance: 'Yes', viewOnly: 'Yes' },
+      { role: 'Barangay Official', create: '—', approve: 'Yes', publish: 'Yes', attendance: 'View', viewOnly: 'Yes' },
+      { role: 'Municipal Staff', create: 'Yes', approve: '—', publish: 'On approval', attendance: 'Yes', viewOnly: 'Yes' },
+      { role: 'Municipal Official', create: '—', approve: 'Yes', publish: 'Yes', attendance: 'View', viewOnly: 'Yes' },
+      { role: 'Administrator', create: 'Yes', approve: 'Yes', publish: 'Yes', attendance: 'Yes', viewOnly: 'Yes' }
+    ];
+
+    const DEFAULT_LOGS = [
+      { time: '09:12', user: 'K. Dela Cruz', role: 'Barangay Staff', action: 'Submitted "Free Blood Pressure & Senior Wellness Check"' },
+      { time: '09:05', user: 'Kap. A. Villanueva', role: 'Barangay Official', action: 'Approved "Dengue Prevention & Clean-Up Drive Advisory"' }
+    ];
+
+    const DEFAULT_MAINTENANCE = [
+      { id: 'MNT-01', title: 'Health Caravan (Jul 2026)', status: 'Due for archive', checked: true },
+      { id: 'MNT-02', title: 'Fiesta Traffic Rerouting Notice (Aug 2026)', status: 'Due for archive', checked: false }
+    ];
+
+    function applyHeroBannerImage(imgSrc) {
+      const banner = document.getElementById('announcementsHeroBanner');
+      if (!banner || !imgSrc) return;
+      banner.style.backgroundImage = `
+        linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(11, 94, 215, 0.72) 60%, rgba(15, 76, 156, 0.62) 100%),
+        url('${imgSrc}')
+      `;
+    }
+
+    function changeHeroBannerPhoto(input) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        applyHeroBannerImage(dataUrl);
+        try {
+          localStorage.setItem(BANNER_STORAGE_KEY, dataUrl);
+          logSystemAction('Updated Events & Announcements hero banner photo');
+          renderAnnouncementsPage();
+        } catch (err) {
+          alert('Photo applied! Note: Very large image files may not stay saved after refreshing the page.');
+        }
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    function loadSavedBannerPhoto() {
+      const saved = localStorage.getItem(BANNER_STORAGE_KEY);
+      if (saved) applyHeroBannerImage(saved);
+    }
+
+    function getSessionUser() {
+      try {
+        return JSON.parse(localStorage.getItem('erequest_current_user')) || {
+          fullName: 'Municipal Administrator',
+          role: 'admin'
+        };
+      } catch (e) {
+        return { fullName: 'Municipal Administrator', role: 'admin' };
+      }
+    }
+
+    function getStoredList(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      localStorage.setItem(key, JSON.stringify(fallback));
+      return JSON.parse(JSON.stringify(fallback));
+    }
+
+    function getStats() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STATS_STORAGE_KEY));
+        if (s && typeof s.actions === 'number') return s;
+      } catch (e) {}
+      const init = { actions: 238, archived: 1980 };
+      localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(init));
+      return init;
+    }
+
+    function logSystemAction(actionText) {
+      const user = getSessionUser();
+      const logs = getStoredList(LOG_STORAGE_KEY, DEFAULT_LOGS);
+      const now = new Date();
+      const hhmm = now.toTimeString().slice(0, 5);
+      logs.unshift({
+        time: hhmm,
+        user: user.fullName || 'Municipal Administrator',
+        role: user.role === 'admin' ? 'Administrator' : 'Resident',
+        action: actionText
+      });
+      localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(logs.slice(0, 12)));
+
+      const stats = getStats();
+      stats.actions += 1;
+      localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
+    }
+
+    function renderBadge(val, roleIndex, fieldName) {
+      let cls = 'badge-neutral';
+      if (val === 'Yes' || val === 'View') cls = 'badge-success';
+      else if (val === 'On approval') cls = 'badge-warning';
+
+      if (isEditingPermissions) {
+        return `<button type="button" class="badge ${cls} badge-editable" onclick="cyclePermission(${roleIndex}, '${fieldName}')" title="Click to toggle">${val}</button>`;
+      }
+      return `<span class="badge ${cls}">${val}</span>`;
+    }
+
+    function renderAnnouncementsPage() {
+      loadSavedBannerPhoto();
+
+      const user = getSessionUser();
+      const fullName = user.fullName || 'Municipal Administrator';
+      const initials = fullName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      const isResident = user.role === 'resident';
+
+      document.getElementById('headerUserName').textContent = fullName;
+      document.getElementById('headerUserInitials').textContent = initials;
+      document.getElementById('headerUserRole').textContent = isResident ? 'Resident' : 'Administrator';
+
+      const postBtn = document.getElementById('btnNewAnnouncement');
+      if (postBtn) postBtn.style.display = isResident ? 'none' : 'inline-flex';
+
+      const posts = getStoredList(ANN_STORAGE_KEY, DEFAULT_ANNOUNCEMENTS);
+      const perms = getStoredList(PERM_STORAGE_KEY, DEFAULT_PERMISSIONS);
+      const logs = getStoredList(LOG_STORAGE_KEY, DEFAULT_LOGS);
+      const maint = JSON.parse(localStorage.getItem(MAINT_STORAGE_KEY) || JSON.stringify(DEFAULT_MAINTENANCE));
+      const stats = getStats();
+      const residents = JSON.parse(localStorage.getItem('erequest_directory_residents_v4') || '[]');
+
+      // Update KPI Cards
+      const publishedCount = posts.filter(p => p.status === 'Published').length;
+      const pendingCount = posts.filter(p => p.status === 'Pending Approval').length;
+      document.getElementById('publishedPostsCount').textContent = publishedCount;
+      document.getElementById('pendingPostsNote').textContent = `${pendingCount} awaiting approval`;
+      document.getElementById('usersWithAccessCount').textContent = 137 + (residents.length || 5);
+      document.getElementById('eventsSystemActionsCount').textContent = stats.actions.toLocaleString();
+      document.getElementById('eventsArchivedCount').textContent = stats.archived.toLocaleString();
+
+      // Render Announcements Table
+      const query = (document.getElementById('eventsSearchInput').value || '').toLowerCase();
+      const statusFilter = document.getElementById('eventsStatusFilter').value;
+
+      const filteredPosts = posts.filter(p => {
+        const matchQuery =
+          p.title.toLowerCase().includes(query) ||
+          p.summary.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.barangay.toLowerCase().includes(query);
+        const matchStatus = statusFilter === 'ALL' || p.status === statusFilter;
+        return matchQuery && matchStatus;
+      });
+
+      const annBody = document.getElementById('announcementsTableBody');
+      if (filteredPosts.length === 0) {
+        annBody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1.75rem; color:#64748b;">No events or announcements match your filter.</td></tr>`;
+      } else {
+        annBody.innerHTML = filteredPosts.map(p => {
+          const badgeCls = p.status === 'Published' ? 'badge-success' : p.status === 'Pending Approval' ? 'badge-warning' : 'badge-neutral';
+          return `
+            <tr>
+              <td class="ref-code">${p.id}</td>
+              <td style="white-space:normal; max-width:340px;">
+                <p class="res-name-bold">${p.title}</p>
+                <p class="muted-cell">${p.summary}</p>
+              </td>
+              <td><span class="cat-tag">${p.category}</span></td>
+              <td>${p.barangay === 'All 24 Barangays' ? p.barangay : 'Brgy. ' + p.barangay.replace(/^Brgy\.\s*/i, '')}</td>
+              <td class="muted-cell">${p.date}</td>
+              <td><span class="badge ${badgeCls}">${p.status}</span></td>
+              <td>
+                <div class="row-actions-group">
+                  ${p.status === 'Pending Approval' && !isResident
+                    ? `<button type="button" class="btn-act btn-act-verify" onclick="approveAnnouncement('${p.id}')">Approve &amp; Publish</button>`
+                    : ''}
+                  ${p.status !== 'Archived' && !isResident
+                    ? `<button type="button" class="btn-act btn-act-edit" onclick="archiveSingleAnnouncement('${p.id}')">Archive</button>`
+                    : ''}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Permission Matrix
+      const permBody = document.getElementById('permissionMatrixBody');
+      permBody.innerHTML = perms.map((row, idx) => `
+        <tr>
+          <td class="res-name-bold">${row.role}</td>
+          <td>${renderBadge(row.create, idx, 'create')}</td>
+          <td>${renderBadge(row.approve, idx, 'approve')}</td>
+          <td>${renderBadge(row.publish, idx, 'publish')}</td>
+          <td>${renderBadge(row.attendance, idx, 'attendance')}</td>
+          <td>${renderBadge(row.viewOnly, idx, 'viewOnly')}</td>
+        </tr>
+      `).join('');
+
+      // Render Activity Log
+      const logBody = document.getElementById('activityLogBody');
+      logBody.innerHTML = logs.map(l => `
+        <tr>
+          <td class="muted-cell" style="font-weight:700;">${l.time}</td>
+          <td class="res-name-bold">${l.user}</td>
+          <td class="muted-cell">${l.role}</td>
+          <td style="white-space:normal;">${l.action}</td>
+        </tr>
+      `).join('');
+
+      // Render Records Maintenance
+      const maintBody = document.getElementById('maintenanceTableBody');
+      if (maint.length === 0) {
+        maintBody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:1.25rem; color:#64748b;">All expired posts have been processed.</td></tr>`;
+      } else {
+        maintBody.innerHTML = maint.map((m, i) => `
+          <tr>
+            <td><input type="checkbox" ${m.checked ? 'checked' : ''} onchange="toggleMaintenanceItem(${i}, this.checked)" /></td>
+            <td class="res-name-bold" style="white-space:normal;">${m.title}</td>
+            <td><span class="badge badge-warning">${m.status}</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // Permission Matrix Editing
+    function toggleEditPermissions() {
+      isEditingPermissions = !isEditingPermissions;
+      const btn = document.getElementById('btnEditPermissions');
+      if (isEditingPermissions) {
+        btn.textContent = 'Save Permissions';
+        btn.className = 'btn-primary';
+      } else {
+        btn.textContent = 'Edit Permissions';
+        btn.className = 'btn-outline';
+        logSystemAction('Updated Role Permission Matrix for Events & Announcements');
+      }
+      renderAnnouncementsPage();
+    }
+
+    function cyclePermission(roleIdx, field) {
+      const perms = getStoredList(PERM_STORAGE_KEY, DEFAULT_PERMISSIONS);
+      const states = ['Yes', 'On approval', 'View', '—'];
+      const curr = perms[roleIdx][field];
+      perms[roleIdx][field] = states[(states.indexOf(curr) + 1) % states.length];
+      localStorage.setItem(PERM_STORAGE_KEY, JSON.stringify(perms));
+      renderAnnouncementsPage();
+    }
+
+    // Announcement Actions
+    function approveAnnouncement(id) {
+      const posts = getStoredList(ANN_STORAGE_KEY, DEFAULT_ANNOUNCEMENTS);
+      const target = posts.find(p => p.id === id);
+      if (!target) return;
+      target.status = 'Published';
+      localStorage.setItem(ANN_STORAGE_KEY, JSON.stringify(posts));
+      logSystemAction(`Approved & published "${target.title}"`);
+      renderAnnouncementsPage();
+    }
+
+    function archiveSingleAnnouncement(id) {
+      const posts = getStoredList(ANN_STORAGE_KEY, DEFAULT_ANNOUNCEMENTS);
+      const target = posts.find(p => p.id === id);
+      if (!target) return;
+      target.status = 'Archived';
+      localStorage.setItem(ANN_STORAGE_KEY, JSON.stringify(posts));
+
+      const stats = getStats();
+      stats.archived += 1;
+      localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
+
+      logSystemAction(`Archived "${target.title}"`);
+      renderAnnouncementsPage();
+    }
+
+    // Maintenance Table Actions
+    function toggleMaintenanceItem(idx, checked) {
+      const maint = JSON.parse(localStorage.getItem(MAINT_STORAGE_KEY) || JSON.stringify(DEFAULT_MAINTENANCE));
+      if (maint[idx]) {
+        maint[idx].checked = checked;
+        localStorage.setItem(MAINT_STORAGE_KEY, JSON.stringify(maint));
+      }
+    }
+
+    function toggleSelectAllMaintenance(masterCb) {
+      const maint = JSON.parse(localStorage.getItem(MAINT_STORAGE_KEY) || JSON.stringify(DEFAULT_MAINTENANCE));
+      maint.forEach(m => m.checked = masterCb.checked);
+      localStorage.setItem(MAINT_STORAGE_KEY, JSON.stringify(maint));
+      renderAnnouncementsPage();
+    }
+
+    function archiveSelectedMaintenance() {
+      const maint = JSON.parse(localStorage.getItem(MAINT_STORAGE_KEY) || JSON.stringify(DEFAULT_MAINTENANCE));
+      const selected = maint.filter(m => m.checked);
+      if (selected.length === 0) {
+        alert('Select at least one record in Records Maintenance first.');
+        return;
+      }
+      const remaining = maint.filter(m => !m.checked);
+      localStorage.setItem(MAINT_STORAGE_KEY, JSON.stringify(remaining));
+
+      const stats = getStats();
+      stats.archived += selected.length;
+      localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(stats));
+
+      selected.forEach(item => logSystemAction(`Archived expired record "${item.title}"`));
+      renderAnnouncementsPage();
+    }
+
+    function deleteSelectedMaintenance() {
+      const maint = JSON.parse(localStorage.getItem(MAINT_STORAGE_KEY) || JSON.stringify(DEFAULT_MAINTENANCE));
+      const selected = maint.filter(m => m.checked);
+      if (selected.length === 0) {
+        alert('Select at least one record in Records Maintenance first.');
+        return;
+      }
+      if (!confirm(`Permanently delete ${selected.length} selected record(s)? This cannot be undone.`)) return;
+
+      const remaining = maint.filter(m => !m.checked);
+      localStorage.setItem(MAINT_STORAGE_KEY, JSON.stringify(remaining));
+      selected.forEach(item => logSystemAction(`Permanently deleted "${item.title}"`));
+      renderAnnouncementsPage();
+    }
+
+    // Modal Controls
+    function openAnnouncementModal() {
+      document.getElementById('announcementForm').reset();
+      document.getElementById('announcementModal').classList.add('show');
+    }
+
+    function closeAnnouncementModal() {
+      document.getElementById('announcementModal').classList.remove('show');
+    }
+
+    document.getElementById('announcementForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const posts = getStoredList(ANN_STORAGE_KEY, DEFAULT_ANNOUNCEMENTS);
+      const user = getSessionUser();
+      const title = document.getElementById('annTitle').value.trim();
+      const rawDate = document.getElementById('annDate').value;
+      const formattedDate = rawDate
+        ? new Date(rawDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+        : 'Dec 05, 2026';
+
+      const newPost = {
+        id: 'ANN-2026-' + Math.floor(100 + Math.random() * 899),
+        title: title,
+        summary: document.getElementById('annDetails').value.trim(),
+        category: document.getElementById('annCategory').value,
+        barangay: document.getElementById('annBarangay').value,
+        date: formattedDate,
+        status: document.getElementById('annStatus').value,
+        author: user.fullName || 'Municipal Administrator'
+      };
+
+      posts.unshift(newPost);
+      localStorage.setItem(ANN_STORAGE_KEY, JSON.stringify(posts));
+      logSystemAction(`${newPost.status === 'Published' ? 'Published' : 'Submitted'} "${title}"`);
+      closeAnnouncementModal();
+      renderAnnouncementsPage();
+    });
+
+    document.addEventListener('DOMContentLoaded', renderAnnouncementsPage);
+  </script>
+</body>
+</html>

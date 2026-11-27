@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Request Portal - Request a Municipal Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/request-document.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <a href="aboutus.html" class="sidebar-brand">
+        <div class="brand-logo">
+          <img src="canaman-logo.png" alt="Logo" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-text-group">
+          <span class="brand-title">Municipal of Canaman</span>
+          <span class="brand-subtitle">Residence</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="request-document.html" class="sidebar-link active">Request document</a>
+        <a href="documents.html" class="sidebar-link">My requests</a>
+        <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+        <a href="officials.html" class="sidebar-link">Officials</a>
+        <a href="residents.html" class="sidebar-link">Residents</a>
+        <a href="aboutus.html" class="sidebar-link">About Us</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="access-box">
+        <p class="access-label">Resident Access</p>
+        <p class="access-desc">Request municipal documents · Track your document requests</p>
+      </div>
+
+      <div class="user-card">
+        <div class="user-avatar" id="sidebarAvatar">JD</div>
+        <div class="user-meta">
+          <span class="user-name" id="sidebarUserName">Juan Dela Cruz</span>
+          <span class="user-role">Resident</span>
+        </div>
+      </div>
+
+      <button type="button" id="logoutBtn" class="btn-sidebar-logout">
+        <span>&#8618;</span>
+        <span>Log out</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="right-shell">
+    <header class="top-utility-bar">
+      <div class="top-bar-left">
+        <div class="mini-brand">
+          <div class="mini-logo">
+            <img src="canaman-logo.png" alt="Logo" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <div class="mini-title">Canaman Resident</div>
+            <div class="mini-sub">Municipal Services</div>
+          </div>
+        </div>
+
+        <input type="text" class="top-search-input" placeholder="Search events, announcements..." />
+      </div>
+
+      <div class="top-user-chip">
+        <div class="top-chip-avatar" id="topAvatar">JD</div>
+        <div>
+          <div class="top-chip-name" id="topUserName">Juan Dela Cruz</div>
+          <div class="top-chip-role">Resident</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-area">
+      <p class="breadcrumb">Home / <span>New request</span></p>
+      <h1 class="page-title">Request a municipal document</h1>
+      <a href="dashboard.html" class="btn-home-pill">
+        <span>&#8962;</span>
+        <span>Home</span>
+      </a>
+      <p class="page-desc">
+        Choose the document you need, upload your Valid Resident ID for verification, and select your preferred release and payment method.
+      </p>
+
+      <form id="fullRequestForm" class="form-container-card">
+        <div class="form-grid-2">
+          <div class="step-section">
+            <div class="step-header">
+              <span class="step-badge">1</span>
+              <div>
+                <h2 class="step-title">Document type</h2>
+                <p class="step-sub">Choose the municipal document that best matches your request.</p>
+              </div>
+            </div>
+
+            <div class="doc-cards-row">
+              <div class="doc-option-card selected" data-doc="Barangay Clearance" data-dept="Barangay Office" data-fee="₱50.00" onclick="selectDocumentCard(this)">
+                <div class="doc-card-left">
+                  <span class="doc-icon">&#128196;</span>
+                  <div>
+                    <p class="doc-card-title">Barangay Clearance</p>
+                    <p class="doc-card-desc">For travel, employment, or business requirements</p>
+                  </div>
+                </div>
+                <span class="radio-circle"></span>
+              </div>
+
+              <div class="doc-option-card" data-doc="Certificate of Residency" data-dept="Mayor's Office" data-fee="₱50.00" onclick="selectDocumentCard(this)">
+                <div class="doc-card-left">
+                  <span class="doc-icon">&#127968;</span>
+                  <div>
+                    <p class="doc-card-title">Certificate of Residency</p>
+                    <p class="doc-card-desc">Proof of address for school, work, or government needs</p>
+                  </div>
+                </div>
+                <span class="radio-circle"></span>
+              </div>
+
+              <div class="doc-option-card" data-doc="Certificate of Indigency" data-dept="MSWDO" data-fee="Free (₱0.00)" onclick="selectDocumentCard(this)">
+                <div class="doc-card-left">
+                  <span class="doc-icon">&#129309;</span>
+                  <div>
+                    <p class="doc-card-title">Certificate of Indigency</p>
+                    <p class="doc-card-desc">For medical, education, or social assistance</p>
+                  </div>
+                </div>
+                <span class="radio-circle"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="requestCategory">Request category *</label>
+              <select id="requestCategory" class="form-control" required>
+                <option value="Barangay Clearance for employment.">Barangay Clearance for employment.</option>
+                <option value="Barangay Clearance for business permit.">Barangay Clearance for business permit.</option>
+                <option value="Certificate of Residency for school/work.">Certificate of Residency for school/work.</option>
+                <option value="Certificate of Indigency for medical assistance.">Certificate of Indigency for medical assistance.</option>
+                <option value="Birth / Marriage Certificate copy.">Birth / Marriage Certificate copy.</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Document Release Option *</label>
+              <div class="payment-cards-row" style="margin-bottom: 0;">
+                <div class="release-card selected" data-release="Pickup at Barangay / Municipal Hall" onclick="selectReleaseCard(this)">
+                  <div class="payment-card-left">
+                    <span class="doc-icon">&#127970;</span>
+                    <div>
+                      <p class="payment-title">For Pickup</p>
+                      <p class="payment-desc">Claim printed copy at barangay/hall after payment</p>
+                    </div>
+                  </div>
+                  <span class="radio-circle"></span>
+                </div>
+
+                <div class="release-card" data-release="Digital Copy (PDF Download)" onclick="selectReleaseCard(this)">
+                  <div class="payment-card-left">
+                    <span class="doc-icon">&#128190;</span>
+                    <div>
+                      <p class="payment-title">Digital Copy</p>
+                      <p class="payment-desc">Download official e-copy once paid &amp; approved</p>
+                    </div>
+                  </div>
+                  <span class="radio-circle"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-section">
+            <div class="step-header">
+              <span class="step-badge">2</span>
+              <div>
+                <h2 class="step-title">Request details</h2>
+                <p class="step-sub">Provide enough context so the municipal office can process your request quickly.</p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="requestTitle">Request title *</label>
+              <input type="text" id="requestTitle" class="form-control" value="Barangay Clearance for new employment" required />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="requestBackground">Background and desired outcome *</label>
+              <textarea id="requestBackground" class="form-control" rows="4" required>I need a Barangay Clearance for a new job offer. I am a resident of Canaman and I want to submit the document to my employer.</textarea>
+              <p class="helper-caption">Include the purpose, intended use, and any supporting details.</p>
+            </div>
+
+            <div class="field-row-2">
+              <div>
+                <label class="field-label" for="purposeSelect">Purpose *</label>
+                <select id="purposeSelect" class="form-control" required>
+                  <option value="Employment">Employment</option>
+                  <option value="School / Scholarship">School / Scholarship</option>
+                  <option value="Business Requirement">Business Requirement</option>
+                  <option value="Medical / Financial Aid">Medical / Financial Aid</option>
+                  <option value="Government ID / Passport">Government ID / Passport</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="intendedUseSelect">Intended use *</label>
+                <select id="intendedUseSelect" class="form-control" required>
+                  <option value="New employer">New employer</option>
+                  <option value="Bank / Loan application">Bank / Loan application</option>
+                  <option value="School enrollment">School enrollment</option>
+                  <option value="Hospital / DSWD submission">Hospital / DSWD submission</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-section">
+            <div class="step-header">
+              <span class="step-badge">3</span>
+              <div>
+                <h2 class="step-title">Timing and priority</h2>
+                <p class="step-sub">Set a realistic deadline so the municipal office can plan the release.</p>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div>
+                <label class="field-label" for="releaseDate">Requested release date *</label>
+                <input type="date" id="releaseDate" class="form-control" value="2026-11-20" required />
+              </div>
+
+              <div>
+                <label class="field-label" for="priorityLevel">Priority *</label>
+                <select id="priorityLevel" class="form-control" required>
+                  <option value="Normal">Standard · within 3 business days</option>
+                  <option value="High">High · within 1–2 business days</option>
+                  <option value="Urgent">Urgent · same-day priority review</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="info-notice-box">
+              <span class="info-notice-icon">i</span>
+              <span>For urgent requests, explain the deadline in your request details. Processing time may vary by document type and office review.</span>
+            </div>
+          </div>
+
+          <div class="step-section">
+            <div class="step-header">
+              <span class="step-badge">4</span>
+              <div>
+                <h2 class="step-title">Requester, contact &amp; Resident ID</h2>
+                <p class="step-sub">Upload a valid ID proving your residency in Canaman.</p>
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div>
+                <label class="field-label" for="requesterName">Requester name *</label>
+                <input type="text" id="requesterName" class="form-control" required />
+              </div>
+
+              <div>
+                <label class="field-label" for="mobileNumber">Mobile number *</label>
+                <input type="text" id="mobileNumber" class="form-control" value="+63 917 555 0184" required />
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div>
+                <label class="field-label" for="emailAddress">Email address *</label>
+                <input type="text" id="emailAddress" class="form-control" required />
+              </div>
+
+              <div>
+                <label class="field-label" for="residentBarangay">Barangay in Canaman *</label>
+                <select id="residentBarangay" class="form-control" required>
+                  <option value="Baras">Baras</option>
+                  <option value="Del Rosario">Del Rosario</option>
+                  <option value="Dinaga">Dinaga</option>
+                  <option value="Fundado">Fundado</option>
+                  <option value="Haring">Haring</option>
+                  <option value="Iquin">Iquin</option>
+                  <option value="Linaga">Linaga</option>
+                  <option value="Mangayawan">Mangayawan</option>
+                  <option value="Palo">Palo</option>
+                  <option value="Pangpang">Pangpang</option>
+                  <option value="Poro">Poro</option>
+                  <option value="San Agustin">San Agustin</option>
+                  <option value="San Francisco">San Francisco</option>
+                  <option value="San Jose East">San Jose East</option>
+                  <option value="San Jose West">San Jose West</option>
+                  <option value="San Juan">San Juan</option>
+                  <option value="San Nicolas">San Nicolas</option>
+                  <option value="San Roque">San Roque</option>
+                  <option value="San Vicente">San Vicente</option>
+                  <option value="Santa Cruz">Santa Cruz</option>
+                  <option value="Santa Teresita">Santa Teresita</option>
+                  <option value="Sua">Sua</option>
+                  <option value="Talidtid">Talidtid</option>
+                  <option value="Tibgao">Tibgao</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="id-upload-box">
+              <div class="id-upload-header">
+                <label class="field-label" for="residentIdFile" style="margin-bottom: 0;">Valid Resident ID (Barangay ID / Voter's ID / Govt ID) *</label>
+                <span class="id-badge-required">Required Proof</span>
+              </div>
+              <input type="file" id="residentIdFile" class="form-control" accept="image/*,.pdf" required />
+              <div id="idPreviewTag" class="id-preview-tag"></div>
+              <p class="helper-caption">Used by the Admin to verify that you are a bonafide resident of Canaman before approving your document.</p>
+            </div>
+          </div>
+
+          <div class="review-column-wrap">
+            <div>
+              <h3 class="review-title">Review before submitting</h3>
+              <p class="review-sub">Review document, details, timing, contact, Resident ID, and payment before submitting.</p>
+
+              <div class="review-checklist-box">
+                <p class="review-box-label">Form sections to review</p>
+                <ul class="review-list">
+                  <li><span class="mini-step-dot">1</span><span>Document type &amp; release mode</span></li>
+                  <li><span class="mini-step-dot">2</span><span>Request details</span></li>
+                  <li><span class="mini-step-dot">3</span><span>Timing and priority</span></li>
+                  <li><span class="mini-step-dot">4</span><span>Requester, contact &amp; Resident ID</span></li>
+                  <li><span class="mini-step-dot">5</span><span>Payment method</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bottom-submit-row">
+              <span class="required-note">* Required fields</span>
+              <button type="submit" class="btn-submit-request">Submit request</button>
+            </div>
+          </div>
+
+          <div class="step-section">
+            <div class="step-header">
+              <span class="step-badge">5</span>
+              <div>
+                <h2 class="step-title">Payment method</h2>
+                <p class="step-sub">Document fee must be settled before pickup or digital copy download.</p>
+              </div>
+            </div>
+
+            <div class="payment-cards-row">
+              <div class="payment-card" data-payment="Cash (Pay at Barangay / Hall)" onclick="selectPaymentCard(this)">
+                <div class="payment-card-left">
+                  <span class="doc-icon">&#128179;</span>
+                  <div>
+                    <p class="payment-title">Cash</p>
+                    <p class="payment-desc">Pay over the counter at the barangay or municipal hall</p>
+                  </div>
+                </div>
+                <span class="radio-circle"></span>
+              </div>
+
+              <div class="payment-card selected" data-payment="Online payment" onclick="selectPaymentCard(this)">
+                <div class="payment-card-left">
+                  <span class="doc-icon">&#128241;</span>
+                  <div>
+                    <p class="payment-title">Online payment</p>
+                    <p class="payment-desc">GCash / Maya payment before going to barangay or downloading</p>
+                  </div>
+                </div>
+                <span class="radio-circle"></span>
+              </div>
+            </div>
+
+            <div class="online-payment-details" id="onlinePaymentBox">
+              <p class="field-label" style="color: #0b5ed7; margin-bottom: 0.2rem;">Send Cash Online via GCash / Maya to this Number:</p>
+              <div class="gcash-number-banner">
+                <div>
+                  <div class="gcash-num" id="officialPaymentNumber">0917-884-2026</div>
+                  <div class="gcash-acct-name">Municipal Treasurer's Office · Canaman (<span id="docFeeDisplay">Fee: ₱50.00</span>)</div>
+                </div>
+                <button type="button" class="btn-copy-num" onclick="copyPaymentNumber()">Copy Number</button>
+              </div>
+              <p class="payment-rule-note">
+                <strong>Important:</strong> Send the cash payment to <strong>0917-884-2026</strong> once confirmed by Admin (or pay now) and enter the reference number below <strong>before going to the barangay for pickup or downloading your digital copy</strong>.
+              </p>
+              <div>
+                <label class="field-label" for="paymentReference">Payment Reference / Receipt Number *</label>
+                <input type="text" id="paymentReference" class="form-control" placeholder="Enter GCash/Maya Ref No. (or type PENDING if paying after Admin confirmation)" required />
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="portal.js"></script>
+</body>
+</html>

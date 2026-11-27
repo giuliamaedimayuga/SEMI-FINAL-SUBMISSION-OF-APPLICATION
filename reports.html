@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monthly Reports | Municipal of Canaman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reports.css" />
+</head>
+<body>
+
+  <!-- Shared 240px Fixed Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="brand-seal">
+          <img src="canaman logo.png" alt="Municipal of Canaman Logo" />
+        </div>
+        <div>
+          <p class="brand-title">Municipal of Canaman</p>
+          <p class="brand-sub">Operations portal</p>
+        </div>
+      </a>
+
+      <p class="workspace-label">Workspace</p>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Home</span>
+          </span>
+        </a>
+
+        <a href="announcements.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Events &amp; Announcement</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Requests</span>
+          </span>
+        </a>
+
+        <a href="officials.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Officials</span>
+          </span>
+        </a>
+
+        <a href="residents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Residents</span>
+          </span>
+        </a>
+
+        <a href="payments.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payments</span>
+          </span>
+        </a>
+
+        <a href="reports.html" class="nav-item active">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reports</span>
+          </span>
+          <span class="active-dot"></span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Received Documents</span>
+          </span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-area">
+    <!-- Top Page Header -->
+    <div class="header-row">
+      <div>
+        <p class="breadcrumb-kicker">Executive Analytics Register</p>
+        <h1 class="page-title" id="reportPeriodTitle">November 2026 report</h1>
+        <p class="page-sub">A unified overview of document requests, completion velocity, turnaround, and municipal collections.</p>
+      </div>
+
+      <div class="header-actions">
+        <select id="reportMonthSelector" class="filter-select" aria-label="Select reporting period" onchange="renderMonthlyReports()">
+          <option value="2026-11">November 2026 (Live Sync)</option>
+          <option value="2026-10">October 2026</option>
+          <option value="2026-09">September 2026</option>
+        </select>
+
+        <button type="button" id="btnExportMonthlyReport" class="btn-primary" onclick="exportMonthlyReportCSV()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Export report</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Executive Summary Banner -->
+    <section class="summary-banner">
+      <div class="banner-text">
+        <h2 id="bannerHeadline">Service delivery strengthened across every priority measure.</h2>
+        <p id="bannerSubtext">November closed above target, led by digital document requests and faster Civil Registry processing.</p>
+      </div>
+      <div class="banner-target">
+        <span class="target-label">TARGET ATTAINMENT</span>
+        <strong class="target-value" id="bannerTargetVal">108%</strong>
+      </div>
+    </section>
+
+    <!-- 4 KPI Metric Cards -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Requests received</span>
+          <div class="stat-icon-box blue-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-val" id="reportRequestsReceived">1,284</span>
+          <span class="trend-pill green" id="trendRequests">+12.4%</span>
+          <span class="stat-note">vs last month</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Completion rate</span>
+          <div class="stat-icon-box green-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-val" id="reportCompletionRate">92.4%</span>
+          <span class="trend-pill green" id="trendCompletion">+3.1%</span>
+          <span class="stat-note">vs last month</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Avg. turnaround</span>
+          <div class="stat-icon-box indigo-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-val" id="reportAvgTurnaround">1.8 d</span>
+          <span class="trend-pill green" id="trendTurnaround">-0.4 d</span>
+          <span class="stat-note">vs target</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">Revenue collected</span>
+          <div class="stat-icon-box blue-bg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+          </div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-val" id="reportRevenueCollected">&#8369;2.46M</span>
+          <span class="trend-pill green" id="trendRevenue">+8.9%</span>
+          <span class="stat-note">vs last month</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics Middle Row (Trend, Breakdown, Highlights) -->
+    <section class="analytics-grid">
+      <!-- Request Volume Trend Bar Chart -->
+      <div class="card-panel">
+        <div class="card-header-flex">
+          <div>
+            <h3 class="card-title">Request volume trend</h3>
+            <p class="card-sub">Requests per week</p>
+          </div>
+          <span class="legend-item"><i class="blue-dot"></i> Requests</span>
+        </div>
+
+        <div class="bar-chart" id="weeklyBarChart"></div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="card-panel">
+        <div class="card-header">
+          <h3 class="card-title">Category breakdown</h3>
+          <p class="card-sub" id="categoryTotalSub">1,284 total requests</p>
+        </div>
+
+        <div class="segmented-bar" id="segmentedBar"></div>
+
+        <ul class="category-list" id="categoryBreakdownList"></ul>
+      </div>
+
+      <!-- Highlights Card -->
+      <div class="card-panel">
+        <span class="highlights-kicker">HIGHLIGHTS</span>
+        <h3 class="highlight-headline" id="highlightHeadline">Digital submissions reached a new high.</h3>
+
+        <div class="highlight-block">
+          <strong class="highlight-stat" id="highlightStatPct">78%</strong>
+          <p id="highlightStatDesc">of all requests were submitted online through the Canaman e-Request Portal.</p>
+        </div>
+
+        <div class="highlight-block border-top">
+          <strong class="highlight-subhead" id="highlightDept">Civil Registry</strong>
+          <p id="highlightDeptDesc">showed the strongest turnaround gain at 14 hours faster than target.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Performance Detail Table -->
+    <section class="table-card">
+      <div class="table-header-bar">
+        <div>
+          <h3 class="table-title">Service performance detail</h3>
+          <p class="table-sub">Breakdown by municipal &amp; barangay service line (includes live portal records)</p>
+        </div>
+        <span class="updated-stamp" id="updatedStamp">Updated Nov 27, 2026 · Live Sync</span>
+      </div>
+
+      <div class="table-responsive">
+        <table id="servicePerformanceTable">
+          <thead>
+            <tr>
+              <th>Service Type</th>
+              <th>Received</th>
+              <th>Completed</th>
+              <th>Completion Rate</th>
+              <th>Avg. Time</th>
+              <th>Collections</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="servicePerformanceBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DOCS_STORAGE_KEY = 'erequest_shared_documents';
+    const PAYMENTS_STORAGE_KEY = 'erequest_payments_v1';
+
+    const REPORT_DATASETS = {
+      '2026-11': {
+        title: 'November 2026 report',
+        bannerHeadline: 'Service delivery strengthened across every priority measure.',
+        bannerSubtext: 'November closed above target, led by online e-Request portal submissions and faster Civil Registry processing.',
+        target: '108%',
+        baseReceived: 1284,
+        baseCompleted: 1186,
+        avgTurnaround: '1.8 d',
+        baseRevenue: 2460000,
+        trends: { req: '+12.4%', comp: '+3.1%', turn: '-0.4 d', rev: '+8.9%' },
+        weekly: [95, 112, 104, 128, 122, 138, 130, 145, 140, 156, 151, 168],
+        digitalPct: '78%',
+        digitalDesc: 'of all requests were submitted online through the Canaman e-Request Portal.',
+        topDept: 'Civil Registry',
+        topDeptDesc: 'showed the strongest turnaround gain at 14 hours faster than target.',
+        updated: 'Updated Nov 27, 2026 · Live Sync',
+        services: [
+          { name: 'Building permits', received: 189, done: 176, avgTime: '2.4 days', collections: 942300, status: 'On track' },
+          { name: 'Business permits', received: 209, done: 199, avgTime: '1.8 days', collections: 736800, status: 'Above target' },
+          { name: 'Civil registry', received: 312, done: 294, avgTime: '1.3 days', collections: 368600, status: 'Above target' },
+          { name: 'Barangay clearances', received: 246, done: 221, avgTime: '1.6 days', collections: 184500, status: 'Watch' },
+          { name: 'Social assistance', received: 196, done: 181, avgTime: '2.1 days', collections: 0, status: 'On track' },
+          { name: 'Other requests', received: 132, done: 115, avgTime: '1.9 days', collections: 227800, status: 'On track' }
+        ]
+      },
+      '2026-10': {
+        title: 'October 2026 report',
+        bannerHeadline: 'Steady Q4 volume growth across barangay clearances and business renewals.',
+        bannerSubtext: 'October maintained a 90%+ completion benchmark while onboarding 18 additional barangay encoders.',
+        target: '104%',
+        baseReceived: 1142,
+        baseCompleted: 1020,
+        avgTurnaround: '2.1 d',
+        baseRevenue: 2258900,
+        trends: { req: '+6.8%', comp: '+1.5%', turn: '-0.2 d', rev: '+5.4%' },
+        weekly: [88, 94, 92, 105, 99, 110, 108, 118, 115, 124, 121, 132],
+        digitalPct: '72%',
+        digitalDesc: 'of all October applications were filed digitally without walk-in queues.',
+        topDept: 'Business Permits',
+        topDeptDesc: 'processed 94.6% of renewals within 48 hours of payment confirmation.',
+        updated: 'Closed Oct 31, 2026 · 17:00',
+        services: [
+          { name: 'Building permits', received: 168, done: 152, avgTime: '2.6 days', collections: 840000, status: 'On track' },
+          { name: 'Business permits', received: 186, done: 176, avgTime: '1.9 days', collections: 684200, status: 'Above target' },
+          { name: 'Civil registry', received: 280, done: 256, avgTime: '1.5 days', collections: 342100, status: 'On track' },
+          { name: 'Barangay clearances', received: 220, done: 195, avgTime: '1.8 days', collections: 176000, status: 'Watch' },
+          { name: 'Social assistance', received: 174, done: 158, avgTime: '2.2 days', collections: 0, status: 'On track' },
+          { name: 'Other requests', received: 114, done: 83, avgTime: '2.3 days', collections: 216600, status: 'Watch' }
+        ]
+      },
+      '2026-09': {
+        title: 'September 2026 report',
+        bannerHeadline: 'Strong Q3 close supported by GCash and Maya online payment integration.',
+        bannerSubtext: 'September saw a 14% drop in counter waiting time following digital payment rollout.',
+        target: '101%',
+        baseReceived: 1069,
+        baseCompleted: 940,
+        avgTurnaround: '2.3 d',
+        baseRevenue: 2143000,
+        trends: { req: '+4.2%', comp: '+0.9%', turn: '-0.1 d', rev: '+4.7%' },
+        weekly: [80, 85, 82, 91, 89, 96, 94, 102, 99, 108, 105, 114],
+        digitalPct: '67%',
+        digitalDesc: 'of September transactions utilized online e-wallet or bank channels.',
+        topDept: 'Civil Registry',
+        topDeptDesc: 'achieved a 92.1% first-pass approval rating across all barangays.',
+        updated: 'Closed Sep 30, 2026 · 17:00',
+        services: [
+          { name: 'Building permits', received: 154, done: 138, avgTime: '2.8 days', collections: 792000, status: 'On track' },
+          { name: 'Business permits', received: 172, done: 158, avgTime: '2.1 days', collections: 645000, status: 'On track' },
+          { name: 'Civil registry', received: 264, done: 243, avgTime: '1.6 days', collections: 328000, status: 'Above target' },
+          { name: 'Barangay clearances', received: 205, done: 178, avgTime: '2.0 days', collections: 168000, status: 'Watch' },
+          { name: 'Social assistance', received: 162, done: 144, avgTime: '2.4 days', collections: 0, status: 'On track' },
+          { name: 'Other requests', received: 112, done: 79, avgTime: '2.5 days', collections: 210000, status: 'Watch' }
+        ]
+      }
+    };
+
+    function formatShortPeso(amount) {
+      if (amount >= 1000000) {
+        return '₱' + (amount / 1000000).toFixed(2) + 'M';
+      }
+      return '₱' + amount.toLocaleString('en-PH');
+    }
+
+    function getLivePortalDeltas() {
+      let docs = [];
+      let payments = [];
+      try { docs = JSON.parse(localStorage.getItem(DOCS_STORAGE_KEY)) || []; } catch (e) {}
+      try { payments = JSON.parse(localStorage.getItem(PAYMENTS_STORAGE_KEY)) || []; } catch (e) {}
+
+      const liveDocCount = docs.length;
+      const liveCompletedCount = docs.filter(d => d.status === 'Completed' || d.status === 'Ready for Pickup').length;
+      const livePaidTotal = payments
+        .filter(p => p.status === 'Paid')
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+
+      // Map live documents into service buckets
+      const buckets = {
+        'Building permits': 0,
+        'Business permits': 0,
+        'Civil registry': 0,
+        'Barangay clearances': 0,
+        'Social assistance': 0,
+        'Other requests': 0
+      };
+
+      docs.forEach(d => {
+        const type = (d.documentType || '').toLowerCase();
+        if (type.includes('building')) buckets['Building permits'] += 1;
+        else if (type.includes('business')) buckets['Business permits'] += 1;
+        else if (type.includes('birth') || type.includes('marriage') || type.includes('death') || type.includes('residency') || type.includes('registry')) buckets['Civil registry'] += 1;
+        else if (type.includes('clearance') || type.includes('indigency')) buckets['Barangay clearances'] += 1;
+        else if (type.includes('social') || type.includes('senior') || type.includes('pwd')) buckets['Social assistance'] += 1;
+        else buckets['Other requests'] += 1;
+      });
+
+      return { liveDocCount, liveCompletedCount, livePaidTotal, buckets };
+    }
+
+    function renderMonthlyReports() {
+      const periodKey = document.getElementById('reportMonthSelector').value;
+      const base = REPORT_DATASETS[periodKey] || REPORT_DATASETS['2026-11'];
+      const isLiveMonth = periodKey === '2026-11';
+      const live = isLiveMonth ? getLivePortalDeltas() : { liveDocCount: 0, liveCompletedCount: 0, livePaidTotal: 0, buckets: {} };
+
+      const totalReceived = base.baseReceived + live.liveDocCount;
+      const totalCompleted = base.baseCompleted + live.liveCompletedCount;
+      const completionPct = totalReceived > 0 ? ((totalCompleted / totalReceived) * 100).toFixed(1) + '%' : '0%';
+      const totalRevenue = base.baseRevenue + live.livePaidTotal;
+
+      // Update Header & Banner
+      document.getElementById('reportPeriodTitle').textContent = base.title;
+      document.getElementById('bannerHeadline').textContent = base.bannerHeadline;
+      document.getElementById('bannerSubtext').textContent = base.bannerSubtext;
+      document.getElementById('bannerTargetVal').textContent = base.target;
+
+      // Update 4 KPI Cards
+      document.getElementById('reportRequestsReceived').textContent = totalReceived.toLocaleString();
+      document.getElementById('trendRequests').textContent = base.trends.req;
+      document.getElementById('reportCompletionRate').textContent = completionPct;
+      document.getElementById('trendCompletion').textContent = base.trends.comp;
+      document.getElementById('reportAvgTurnaround').textContent = base.avgTurnaround;
+      document.getElementById('trendTurnaround').textContent = base.trends.turn;
+      document.getElementById('reportRevenueCollected').textContent = formatShortPeso(totalRevenue);
+      document.getElementById('trendRevenue').textContent = base.trends.rev;
+
+      // Update Highlights
+      document.getElementById('highlightStatPct').textContent = base.digitalPct;
+      document.getElementById('highlightStatDesc').textContent = base.digitalDesc;
+      document.getElementById('highlightDept').textContent = base.topDept;
+      document.getElementById('highlightDeptDesc').textContent = base.topDeptDesc;
+      document.getElementById('updatedStamp').textContent = base.updated;
+
+      // Render Weekly Bar Chart
+      const weeklyVals = [...base.weekly];
+      if (isLiveMonth && live.liveDocCount > 0) {
+        weeklyVals[weeklyVals.length - 1] += live.liveDocCount;
+      }
+      const maxVal = Math.max(...weeklyVals, 1);
+      const chartEl = document.getElementById('weeklyBarChart');
+      chartEl.innerHTML = weeklyVals.map((val, idx) => {
+        const heightPct = Math.max(18, Math.round((val / maxVal) * 94));
+        const isLast = idx === weeklyVals.length - 1;
+        return `
+          <div class="bar-col">
+            <div class="bar ${isLast ? 'active' : ''}" style="height: ${heightPct}%;" title="W${idx + 1}: ${val} requests"></div>
+            <span class="${isLast ? 'active-label' : ''}">W${idx + 1}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Merge service rows with live portal buckets
+      const mergedServices = base.services.map(svc => {
+        const extraRec = (isLiveMonth && live.buckets[svc.name]) ? live.buckets[svc.name] : 0;
+        const rec = svc.received + extraRec;
+        const done = svc.done;
+        const rate = rec > 0 ? ((done / rec) * 100).toFixed(1) + '%' : '0%';
+        return { ...svc, received: rec, done, rate };
+      });
+
+      // Render Category Breakdown
+      const permitsTotal = (mergedServices[0]?.received || 0) + (mergedServices[1]?.received || 0);
+      const categories = [
+        { name: 'Permits & licensing', count: permitsTotal, primary: true },
+        { name: 'Civil registry', count: mergedServices[2]?.received || 0, primary: false },
+        { name: 'Clearances', count: mergedServices[3]?.received || 0, primary: false },
+        { name: 'Social services', count: mergedServices[4]?.received || 0, primary: false },
+        { name: 'Other requests', count: mergedServices[5]?.received || 0, primary: false }
+      ];
+      const catSum = categories.reduce((s, c) => s + c.count, 0) || 1;
+      document.getElementById('categoryTotalSub').textContent = `${catSum.toLocaleString()} total requests`;
+
+      document.getElementById('segmentedBar').innerHTML = categories.map(c => {
+        const pct = Math.max(4, Math.round((c.count / catSum) * 100));
+        return `<span class="${c.primary ? 'seg-blue' : 'seg-gray'}" style="width: ${pct}%;"></span>`;
+      }).join('');
+
+      document.getElementById('categoryBreakdownList').innerHTML = categories.map(c => {
+        const pct = Math.round((c.count / catSum) * 100);
+        return `
+          <li>
+            <span class="cat-name"><i class="dot ${c.primary ? 'blue' : 'gray'}"></i>${c.name}</span>
+            <div class="cat-stats">
+              <strong>${c.count.toLocaleString()}</strong>
+              <span>${pct}%</span>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      // Render Service Performance Table
+      const tbody = document.getElementById('servicePerformanceBody');
+      tbody.innerHTML = mergedServices.map(s => {
+        const pillCls = s.status === 'Watch' ? 'amber' : 'green';
+        return `
+          <tr>
+            <td class="res-name-bold">${s.name}</td>
+            <td>${s.received.toLocaleString()}</td>
+            <td>${s.done.toLocaleString()}</td>
+            <td><strong>${s.rate}</strong></td>
+            <td class="muted-cell">${s.avgTime}</td>
+            <td class="res-name-bold">&#8369;${s.collections.toLocaleString()}</td>
+            <td><span class="status-pill ${pillCls}">${s.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportMonthlyReportCSV() {
+      const periodKey = document.getElementById('reportMonthSelector').value;
+      const base = REPORT_DATASETS[periodKey] || REPORT_DATASETS['2026-11'];
+      const rows = [
+        ['Service Type', 'Received', 'Completed', 'Completion Rate', 'Avg. Time', 'Collections (PHP)', 'Status']
+      ];
+      base.services.forEach(s => {
+        const rate = ((s.done / s.received) * 100).toFixed(1) + '%';
+        rows.push([`"${s.name}"`, s.received, s.done, rate, `"${s.avgTime}"`, s.collections.toFixed(2), s.status]);
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `canaman_monthly_report_${periodKey}.csv`;
+      link.click();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderMonthlyReports);
+  </script>
+</body>
+</html>

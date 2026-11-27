@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal of Canaman - Admin Document Issuance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/documents.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="brand-seal">
+          <img src="canaman logo.png" alt="Municipal of Canaman Logo">
+        </div>
+        <div>
+          <p class="brand-title">Municipal of Canaman</p>
+          <p class="brand-sub">Operations portal</p>
+        </div>
+      </a>
+
+      <p class="workspace-label">Workspace</p>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Home</span>
+          </span>
+        </a>
+
+        <a href="announcements.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Events &amp; Announcement</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item active">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Requests</span>
+          </span>
+          <span class="active-dot"></span>
+        </a>
+
+        <a href="officials.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Officials</span>
+          </span>
+        </a>
+
+        <a href="residents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Residents</span>
+          </span>
+        </a>
+
+        <a href="payments.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payments</span>
+          </span>
+        </a>
+
+        <a href="reports.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reports</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Received Documents</span>
+          </span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="admin-toast-banner" id="adminToastBanner">
+      <div class="notif-left">
+        <div class="notif-icon-badge">OK</div>
+        <div>
+          <p class="notif-title" id="toastTitle">Notification Sent to Resident Account</p>
+          <p class="notif-msg" id="toastMsg">"Your document is ready! Check your account or just proceed to Barangay Hall."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-header">
+      <div>
+        <p class="breadcrumb">Portfolio / Document Requests</p>
+        <h1 class="page-title">Resident document requests</h1>
+        <p class="page-subtitle">Verify Resident IDs and payments, preview generated Barangay or Municipal certificates, and notify residents when ready.</p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-pill-outline" onclick="openNewRequestModal()">
+          <span>+ New Request (Barangay / Municipal)</span>
+        </button>
+        <a href="dashboard.html" class="btn-pill-blue">
+          <span>Dashboard Home</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="kpi-grid-4">
+      <div class="kpi-card">
+        <div class="kpi-top-row">
+          <span class="kpi-label">Total Queue</span>
+          <span class="kpi-square-icon"></span>
+        </div>
+        <div class="kpi-bottom-row">
+          <span class="kpi-value" id="kpiTotal">4</span>
+          <span class="kpi-sub">Submitted requests</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top-row">
+          <span class="kpi-label">Municipal Requests</span>
+          <span class="kpi-square-icon"></span>
+        </div>
+        <div class="kpi-bottom-row">
+          <span class="kpi-value" id="kpiMunicipal">2</span>
+          <span class="kpi-sub">Municipal Hall</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top-row">
+          <span class="kpi-label">Barangay Requests</span>
+          <span class="kpi-square-icon"></span>
+        </div>
+        <div class="kpi-bottom-row">
+          <span class="kpi-value" id="kpiBarangay">2</span>
+          <span class="kpi-sub">Barangay Office</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top-row">
+          <span class="kpi-label">Ready / Issued</span>
+          <span class="kpi-square-icon"></span>
+        </div>
+        <div class="kpi-bottom-row">
+          <span class="kpi-value" id="kpiIssued">2</span>
+          <span class="kpi-sub">Resident notified</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="table-card">
+      <div class="table-toolbar">
+        <div>
+          <h2 class="table-card-title">Resident document queue</h2>
+          <p class="table-card-sub" id="tableSummarySub">4 resident document requests awaiting review or issuance</p>
+        </div>
+
+        <div class="filter-controls">
+          <div class="search-box">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search resident or ref..." />
+          </div>
+
+          <select id="scopeFilter" class="filter-select">
+            <option value="ALL">All offices (Barangay &amp; Municipal)</option>
+            <option value="Barangay">Barangay only</option>
+            <option value="Municipal">Municipal only</option>
+          </select>
+
+          <select id="statusFilter" class="filter-select">
+            <option value="ALL">All statuses</option>
+            <option value="New">New</option>
+            <option value="In progress">In progress</option>
+            <option value="Assigned">Assigned</option>
+            <option value="Issued">Issued</option>
+          </select>
+
+          <select id="priorityFilter" class="filter-select">
+            <option value="ALL">Priority</option>
+            <option value="Urgent">Urgent</option>
+            <option value="High">High</option>
+            <option value="Normal">Normal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Resident</th>
+              <th>Request Office (Barangay / Municipal)</th>
+              <th>Document Type</th>
+              <th>Department</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Release / Pickup</th>
+              <th>Digital Copy</th>
+            </tr>
+          </thead>
+          <tbody id="requestsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span id="paginationInfo">Showing 1-4 of 4 entries</span>
+        <div class="pagination-btns">
+          <button type="button" class="page-btn" onclick="renderTable()">Refresh</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="details-header-bar">
+      <div>
+        <h2 class="details-section-title">Admin Issuance &amp; Verification Panel</h2>
+        <p class="details-section-sub">Click any row above, preview the generated digital certificate, then click Issue to notify the resident.</p>
+      </div>
+      <div class="details-tags">
+        <span id="detailHeaderScope">Municipal</span>
+        <span id="detailHeaderStatus">New</span>
+        <span id="detailHeaderPriority">Urgent</span>
+      </div>
+    </div>
+
+    <section class="details-card">
+      <div>
+        <p class="detail-eyebrow">Reference &amp; Office Level</p>
+        <p class="detail-ref" id="detailRef">DOC-2026-1048 · Municipal Request</p>
+
+        <p class="detail-eyebrow">Resident</p>
+        <p class="detail-resident-name" id="detailResidentName">Juan Dela Cruz</p>
+        <p class="detail-portal-sub" id="detailResidentBrgy">Resident portal · Brgy. Baras, Canaman</p>
+
+        <div class="meta-gray-box">
+          <div class="meta-row">
+            <span class="meta-key">Request Office</span>
+            <span class="meta-val" id="detailScope">Municipal (Municipal Hall)</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Document Type</span>
+            <span class="meta-val" id="detailDocType">Certificate of Residency</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Department</span>
+            <span class="meta-val" id="detailDept">Mayor's Office</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Release Option</span>
+            <span class="meta-val" id="detailReleaseMode">Pickup at Barangay / Municipal Hall</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Filed</span>
+            <span class="meta-val" id="detailFiled">Nov 18 · 9:42 AM</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Priority</span>
+            <span class="meta-val" id="detailPriority">Urgent</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Payment &amp; Status</span>
+            <span class="meta-val" id="detailPayment">Online payment · Ref: GCASH-902114 (Paid)</span>
+          </div>
+        </div>
+
+        <p class="detail-eyebrow">Purpose &amp; Description</p>
+        <p class="description-text" id="detailDescription">
+          I need a Certificate of Residency for school enrollment. Please verify my household details and issue the document as soon as possible.
+        </p>
+
+        <div class="req-card" style="margin-top: 1.15rem; margin-bottom: 0;">
+          <p class="detail-eyebrow">Uploaded Resident ID Proof</p>
+          <p class="req-text" id="detailRequirements">
+            Valid Resident ID verified: Canaman_Barangay_ID.jpg
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="tracking-title">Preview &amp; Issue Document</h3>
+        <p class="tracking-sub">View the generated digital certificate first or release it directly to the resident.</p>
+
+        <div class="admin-issue-panel">
+          <p class="admin-panel-title">Issuance Controls</p>
+          <p class="admin-panel-desc">
+            Preview the official digital document generated from the resident's record, then issue for pickup or digital download.
+          </p>
+          <div class="admin-action-stack">
+            <button type="button" class="btn-admin-preview-doc" onclick="openCertificateModal(selectedReference)">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>View / Preview Digital Certificate</span>
+            </button>
+            <button type="button" class="btn-admin-issue-digital" onclick="adminIssueDigitalCopy()">
+              Issue &amp; Release Digital Copy (Notify Resident)
+            </button>
+            <button type="button" class="btn-admin-issue-pickup" onclick="adminIssueReadyPickup()">
+              Issue &amp; Mark Ready for Pickup (Notify Resident)
+            </button>
+            <button type="button" class="btn-admin-require-pay" onclick="adminRequestOnlinePayment()">
+              Approve &amp; Require Online Payment First (0917-884-2026)
+            </button>
+            <button type="button" class="btn-admin-processing" onclick="adminSetInProgress()">
+              Set Status: Verifying Resident ID &amp; Records (In progress)
+            </button>
+          </div>
+        </div>
+
+        <div class="office-update-card">
+          <p class="office-update-label">Latest Message Sent to Resident</p>
+          <p class="office-update-text" id="detailOfficeLong">
+            Your request and Resident ID have been received and are waiting for initial screening by the Mayor's Office.
+          </p>
+        </div>
+
+        <div class="progress-box">
+          <p class="detail-eyebrow">Current Stage</p>
+          <div class="milestone-pill current">
+            <span class="milestone-dot"></span>
+            <span id="detailCurrentStage">Current stage: Awaiting office review</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cert-modal-backdrop" id="newReqModalBackdrop">
+    <div class="new-req-modal-box">
+      <h3 class="modal-form-title">New Document Request</h3>
+      <p class="modal-form-sub">Choose whether the resident is requesting from the Barangay or Municipal Hall.</p>
+
+      <form id="newRequestForm">
+        <label class="modal-field-label">1. Select Request Office (Barangay or Municipal)</label>
+        <div class="scope-toggle-group">
+          <button type="button" id="btnChooseBarangay" class="scope-choice-btn active-barangay" onclick="setRequestScope('Barangay')">
+            Barangay Hall Request
+          </button>
+          <button type="button" id="btnChooseMunicipal" class="scope-choice-btn" onclick="setRequestScope('Municipal')">
+            Municipal Hall Request
+          </button>
+        </div>
+        <input type="hidden" id="newReqScopeInput" value="Barangay" />
+
+        <label class="modal-field-label" for="newReqResidentName">Resident Full Name</label>
+        <input type="text" id="newReqResidentName" class="modal-field-input" placeholder="e.g. Juan Dela Cruz" required />
+
+        <label class="modal-field-label" for="newReqBarangay">Barangay in Canaman</label>
+        <select id="newReqBarangay" class="modal-field-input">
+          <option value="Baras">Brgy. Baras</option>
+          <option value="Del Rosario">Brgy. Del Rosario</option>
+          <option value="Dinaga">Brgy. Dinaga</option>
+          <option value="Fundado">Brgy. Fundado</option>
+          <option value="Haring">Brgy. Haring</option>
+          <option value="Iquin">Brgy. Iquin</option>
+          <option value="Liñaga">Brgy. Liñaga</option>
+          <option value="Mangayawan">Brgy. Mangayawan</option>
+          <option value="Palo">Brgy. Palo</option>
+          <option value="Pangpang">Brgy. Pangpang</option>
+          <option value="Poro">Brgy. Poro</option>
+          <option value="San Agustin">Brgy. San Agustin</option>
+          <option value="San Francisco">Brgy. San Francisco</option>
+          <option value="San Jose East">Brgy. San Jose East</option>
+          <option value="San Jose West">Brgy. San Jose West</option>
+          <option value="San Juan">Brgy. San Juan</option>
+          <option value="San Nicolas">Brgy. San Nicolas</option>
+          <option value="San Roque">Brgy. San Roque</option>
+          <option value="San Vicente">Brgy. San Vicente</option>
+          <option value="Santa Cruz">Brgy. Santa Cruz</option>
+          <option value="Santa Teresita">Brgy. Santa Teresita</option>
+          <option value="Sua">Brgy. Sua</option>
+          <option value="Talidtid">Brgy. Talidtid</option>
+          <option value="Tibgao">Brgy. Tibgao</option>
+        </select>
+
+        <label class="modal-field-label" for="newReqDocType">Document Type</label>
+        <select id="newReqDocType" class="modal-field-input"></select>
+
+        <label class="modal-field-label" for="newReqDept">Issuing Office / Department</label>
+        <select id="newReqDept" class="modal-field-input"></select>
+
+        <label class="modal-field-label" for="newReqPurpose">Purpose</label>
+        <input type="text" id="newReqPurpose" class="modal-field-input" placeholder="e.g. Employment, School Enrollment, Medical Assistance" required />
+
+        <label class="modal-field-label" for="newReqPriority">Priority</label>
+        <select id="newReqPriority" class="modal-field-input">
+          <option value="Normal">Normal</option>
+          <option value="High">High</option>
+          <option value="Urgent">Urgent</option>
+        </select>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.5rem;">
+          <button type="button" class="btn-pill-outline" onclick="closeNewRequestModal()">Cancel</button>
+          <button type="submit" class="btn-pill-blue">Submit Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="cert-modal-backdrop" id="certModalBackdrop">
+    <div class="cert-modal-container">
+      <div class="cert-modal-topbar">
+        <span class="cert-modal-title" id="certModalTopTitle">Digital Document Preview</span>
+        <div class="cert-modal-actions">
+          <button type="button" class="btn-cert-word" onclick="downloadCertificateWord()">Download Word (.doc)</button>
+          <button type="button" class="btn-cert-print" onclick="window.print()">Print / Save PDF</button>
+          <button type="button" class="btn-cert-close" onclick="closeCertificateModal()">Close</button>
+        </div>
+      </div>
+
+      <div class="cert-paper-wrapper">
+        <div class="cert-paper" id="certPaperPrintable">
+          <div class="cert-inner-border">
+            <div class="cert-letterhead">
+              <img src="canaman logo.png" alt="Canaman Seal" class="cert-seal-img" />
+              <div>
+                <p class="cert-gov-line">Republic of the Philippines · Province of Camarines Sur</p>
+                <h2 class="cert-muni-name">Municipality of Canaman</h2>
+                <p class="cert-office-name" id="certOfficeHeader">Office of the Municipal Mayor / Barangay Council</p>
+              </div>
+            </div>
+
+            <h1 class="cert-doc-heading" id="certDocTitle">CERTIFICATE OF RESIDENCY</h1>
+            <p class="cert-ref-sub" id="certDocRef">Control No.: DOC-2026-1048</p>
+
+            <p class="cert-salutation">TO WHOM IT MAY CONCERN:</p>
+
+            <p class="cert-body-para" id="certPara1"></p>
+            <p class="cert-body-para" id="certPara2"></p>
+
+            <p class="cert-body-para">
+              This certification is issued upon the request of the interested party for <span class="cert-highlight" id="certPurposeText">School Enrollment / Official Verification</span> and for whatever legal purpose it may serve.
+            </p>
+
+            <p class="cert-body-para">
+              Issued this <span class="cert-highlight" id="certIssueDate">19th day of November, 2026</span> at the <span id="certPlaceIssued">Municipality of Canaman, Camarines Sur, Philippines</span>.
+            </p>
+
+            <div class="cert-sign-grid">
+              <div class="cert-qr-box">
+                <span class="cert-qr-badge" id="certDigitalStatusBadge">Digitally Verified</span>
+                <p><strong>Ref ID:</strong> <span id="certFooterRef">DOC-2026-1048</span></p>
+                <p><strong>Payment:</strong> <span id="certFooterPay">Paid</span></p>
+                <p>Authenticated via Canaman e-Request Portal</p>
+              </div>
+
+              <div class="cert-sign-block">
+                <div class="cert-sign-line" id="certSignatoryName">HON. NELSON M. LEGASPI</div>
+                <p class="cert-sign-role" id="certSignatoryRole">Municipal Mayor / Authorized Signatory</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'erequest_shared_documents';
+    const RESIDENTS_STORAGE_KEY = 'erequest_directory_residents_v4';
+    const PAYMENTS_STORAGE_KEY = 'erequest_shared_payments';
+
+    const defaultRequests = [
+      {
+        reference: 'DOC-2026-1048',
+        residentName: 'Juan Dela Cruz',
+        barangay: 'Baras',
+        scope: 'Municipal',
+        documentType: 'Certificate of Residency',
+        department: "Mayor's Office",
+        releaseMode: 'Digital Copy (PDF Download)',
+        filed: 'Nov 18 · 9:42 AM',
+        priority: 'Urgent',
+        status: 'Issued',
+        officeUpdateShort: 'Ready for pickup',
+        officeUpdateLong: "Your document is ready! Check your account or just proceed to Municipal Hall.",
+        currentStage: 'Current stage: Issued & Ready for Pickup',
+        pickupStatus: 'Ready for pickup',
+        paymentInfo: 'Online payment · Ref: GCASH-902114 (Paid)',
+        description: 'School enrollment and scholarship residency requirement.',
+        requirements: 'Valid Resident ID verified: Canaman_Barangay_ID.jpg'
+      },
+      {
+        reference: 'DOC-2026-1047',
+        residentName: 'Maria Clara Santos',
+        barangay: 'San Vicente',
+        scope: 'Barangay',
+        documentType: 'Barangay Clearance',
+        department: 'Barangay Office',
+        releaseMode: 'Pickup at Barangay Hall',
+        filed: 'Nov 18 · 9:18 AM',
+        priority: 'High',
+        status: 'In progress',
+        officeUpdateShort: 'Verifying Resident ID',
+        officeUpdateLong: 'The Barangay Office is currently verifying your Resident ID and barangay clearance records.',
+        currentStage: 'Current stage: Verification in progress',
+        pickupStatus: 'Not ready yet',
+        paymentInfo: 'Cash upon pickup (₱50.00)',
+        description: 'Local employment application requirement.',
+        requirements: 'Valid Resident ID attached: Voters_ID_Canaman.pdf'
+      },
+      {
+        reference: 'DOC-2026-1046',
+        residentName: 'Pedro Penduko',
+        barangay: 'Dinaga',
+        scope: 'Municipal',
+        documentType: 'Certificate of Indigency',
+        department: 'MSWDO',
+        releaseMode: 'Digital Copy (PDF Download)',
+        filed: 'Nov 17 · 3:10 PM',
+        priority: 'Normal',
+        status: 'Assigned',
+        officeUpdateShort: 'Pay online first',
+        officeUpdateLong: 'Your request is approved! Please settle your online payment via GCash/Maya (0917-884-2026) first before downloading or going to Municipal Hall.',
+        currentStage: 'Current stage: Approved - Waiting for Resident Online Payment',
+        pickupStatus: 'Pay online first',
+        paymentInfo: 'Online payment (Unpaid)',
+        description: 'Medical assistance at Bicol Medical Center.',
+        requirements: 'Valid Resident ID verified: National_ID_Pedro.jpg'
+      },
+      {
+        reference: 'DOC-2026-1045',
+        residentName: 'Ana Reyes',
+        barangay: 'Haring',
+        scope: 'Barangay',
+        documentType: 'Barangay Clearance',
+        department: 'Barangay Office',
+        releaseMode: 'Digital Copy (PDF Download)',
+        filed: 'Nov 17 · 1:27 PM',
+        priority: 'Normal',
+        status: 'Issued',
+        officeUpdateShort: 'Ready for pickup',
+        officeUpdateLong: 'Your document is ready! Check your account or just proceed to Barangay Hall.',
+        currentStage: 'Current stage: Issued & Ready for Pickup',
+        pickupStatus: 'Ready for pickup',
+        paymentInfo: 'Online payment · Ref: GCASH-774102 (Paid)',
+        description: 'Bank account opening and proof of address.',
+        requirements: 'Valid Resident ID verified: Canaman_Barangay_ID_Ana.jpg'
+      }
+    ];
+
+    function getRequestScope(req) {
+      if (req.scope === 'Barangay' || req.scope === 'Municipal') return req.scope;
+      const combined = ((req.documentType || '') + ' ' + (req.department || '')).toLowerCase();
+      return combined.includes('barangay') ? 'Barangay' : 'Municipal';
+    }
+
+    function getDirectoryResidentByName(name) {
+      if (!name) return null;
+      try {
+        const list = JSON.parse(localStorage.getItem(RESIDENTS_STORAGE_KEY));
+        if (Array.isArray(list)) {
+          return list.find(r => (r.name || '').trim().toLowerCase() === name.trim().toLowerCase()) || null;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function enrichWithDirectory(req) {
+      const dirRes = getDirectoryResidentByName(req.residentName);
+      const scope = getRequestScope(req);
+      if (!dirRes) return Object.assign({}, req, { scope: scope });
+      const cleanBrgy = (dirRes.barangay || req.barangay || 'Baras').replace(/^Brgy\.\s*/i, '');
+      return Object.assign({}, req, {
+        scope: scope,
+        residentName: dirRes.name || req.residentName,
+        barangay: cleanBrgy,
+        residentId: dirRes.id || req.residentId || '',
+        household: dirRes.household || ''
+      });
+    }
+
+    function getSharedDocuments() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(enrichWithDirectory);
+          }
+        } catch (e) {}
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultRequests));
+      return defaultRequests.map(enrichWithDirectory);
+    }
+
+    function saveSharedDocuments(docs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(docs));
+    }
+
+    function syncPaymentRecord(req, statusLabel) {
+      try {
+        const payments = JSON.parse(localStorage.getItem(PAYMENTS_STORAGE_KEY)) || [];
+        const existingIdx = payments.findIndex(p => p.ref === req.reference || p.docRef === req.reference);
+        if (existingIdx !== -1) {
+          payments[existingIdx].status = statusLabel;
+          localStorage.setItem(PAYMENTS_STORAGE_KEY, JSON.stringify(payments));
+        } else if (statusLabel === 'Pending') {
+          payments.unshift({
+            ref: 'PAY-' + req.reference.replace('DOC-', ''),
+            docRef: req.reference,
+            payer: req.residentName,
+            service: req.documentType + ' (' + getRequestScope(req) + ')',
+            amount: '₱50.00',
+            channel: 'GCash / Maya (0917-884-2026)',
+            status: 'Pending',
+            date: 'Nov 19, 2026'
+          });
+          localStorage.setItem(PAYMENTS_STORAGE_KEY, JSON.stringify(payments));
+        }
+      } catch (e) {}
+    }
+
+    let allDocRequests = getSharedDocuments();
+    let selectedReference = allDocRequests[0].reference;
+
+    function updateKpis() {
+      document.getElementById('kpiTotal').textContent = allDocRequests.length;
+      document.getElementById('kpiMunicipal').textContent = allDocRequests.filter(r => getRequestScope(r) === 'Municipal').length;
+      document.getElementById('kpiBarangay').textContent = allDocRequests.filter(r => getRequestScope(r) === 'Barangay').length;
+      document.getElementById('kpiIssued').textContent = allDocRequests.filter(r => r.status === 'Issued').length;
+    }
+
+    function renderTable() {
+      allDocRequests = getSharedDocuments();
+      const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+      const scopeVal = document.getElementById('scopeFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+      const priorityVal = document.getElementById('priorityFilter').value;
+
+      const filtered = allDocRequests.filter(item => {
+        const scope = getRequestScope(item);
+        const matchesSearch =
+          (item.reference || '').toLowerCase().includes(searchVal) ||
+          (item.residentName || '').toLowerCase().includes(searchVal) ||
+          (item.documentType || '').toLowerCase().includes(searchVal) ||
+          (item.department || '').toLowerCase().includes(searchVal) ||
+          scope.toLowerCase().includes(searchVal);
+        const matchesScope = scopeVal === 'ALL' || scope === scopeVal;
+        const matchesStatus = statusVal === 'ALL' || item.status === statusVal;
+        const matchesPriority = priorityVal === 'ALL' || item.priority === priorityVal;
+        return matchesSearch && matchesScope && matchesStatus && matchesPriority;
+      });
+
+      const tbody = document.getElementById('requestsTableBody');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding: 2rem; color: #64748b;">No matching resident document requests found.<\/td><\/tr>';
+        document.getElementById('paginationInfo').textContent = 'Showing 0 entries';
+        return;
+      }
+
+      filtered.forEach(req => {
+        const tr = document.createElement('tr');
+        if (req.reference === selectedReference) {
+          tr.classList.add('selected-row');
+        }
+
+        const scope = getRequestScope(req);
+        const scopeBadgeClass = scope === 'Municipal' ? 'scope-municipal' : 'scope-barangay';
+        const scopeLabel = scope === 'Barangay' ? `Barangay (${req.barangay || 'Local'})` : 'Municipal Hall';
+        const priorityDotHtml = req.priority !== 'Normal' ? '<span class="priority-dot"><\/span>' : '';
+
+        let badgeClass = 'pickup-not-ready';
+        if (req.pickupStatus === 'Pay online first') {
+          badgeClass = 'pickup-pay-first';
+        } else if (req.pickupStatus === 'Ready for pickup' || req.pickupStatus === 'Digital copy ready') {
+          badgeClass = 'pickup-ready';
+        }
+
+        tr.innerHTML = `
+          <td class="ref-cell">${req.reference}<\/td>
+          <td><strong>${req.residentName || 'Resident'}<\/strong><\/td>
+          <td><span class="scope-pill ${scopeBadgeClass}"><span class="scope-dot"><\/span>${scopeLabel}<\/span><\/td>
+          <td>${req.documentType}<\/td>
+          <td>${req.department}<\/td>
+          <td><span class="priority-cell">${priorityDotHtml}${req.priority}<\/span><\/td>
+          <td class="status-text">${req.status}<\/td>
+          <td><span class="pickup-badge ${badgeClass}">${req.pickupStatus}<\/span><\/td>
+          <td>
+            <button type="button" class="btn-table-preview" onclick="event.stopPropagation(); openCertificateModal('${req.reference}')">
+              View Digital
+            <\/button>
+          <\/td>
+        `;
+
+        tr.addEventListener('click', () => {
+          selectedReference = req.reference;
+          renderTable();
+          populateDetails(req);
+        });
+
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('tableSummarySub').textContent = `${filtered.length} resident document requests awaiting review or issuance`;
+      document.getElementById('paginationInfo').textContent = `Showing 1-${filtered.length} of ${filtered.length} entries`;
+      updateKpis();
+    }
+
+    function populateDetails(req) {
+      if (!req) return;
+      const scope = getRequestScope(req);
+      const idTag = req.residentId ? ` (${req.residentId})` : '';
+      const zoneTag = req.household ? ` · ${req.household}` : '';
+      document.getElementById('detailHeaderScope').textContent = scope + ' Level';
+      document.getElementById('detailHeaderStatus').textContent = req.status;
+      document.getElementById('detailHeaderPriority').textContent = req.priority;
+      document.getElementById('detailRef').textContent = `${req.reference} · ${scope} Document Request`;
+      document.getElementById('detailResidentName').textContent = (req.residentName || 'Resident') + idTag;
+      document.getElementById('detailResidentBrgy').textContent = `Resident portal · Brgy. ${req.barangay || 'Canaman'}${zoneTag}, Canaman`;
+      document.getElementById('detailScope').textContent = scope === 'Municipal' ? 'Municipal (Municipal Hall)' : `Barangay (Brgy. ${req.barangay || 'Canaman'} Hall)`;
+      document.getElementById('detailDocType').textContent = req.documentType;
+      document.getElementById('detailDept').textContent = req.department;
+      document.getElementById('detailReleaseMode').textContent = req.releaseMode || 'Digital Copy (PDF Download)';
+      document.getElementById('detailFiled').textContent = req.filed;
+      document.getElementById('detailPriority').textContent = req.priority;
+      document.getElementById('detailPayment').textContent = req.paymentInfo;
+      document.getElementById('detailDescription').textContent = req.description;
+      document.getElementById('detailRequirements').textContent = req.requirements;
+      document.getElementById('detailOfficeLong').textContent = req.officeUpdateLong;
+      document.getElementById('detailCurrentStage').textContent = req.currentStage;
+    }
+
+    function setRequestScope(scope) {
+      document.getElementById('newReqScopeInput').value = scope;
+      const btnBrgy = document.getElementById('btnChooseBarangay');
+      const btnMuni = document.getElementById('btnChooseMunicipal');
+      const docSelect = document.getElementById('newReqDocType');
+      const deptSelect = document.getElementById('newReqDept');
+
+      if (scope === 'Barangay') {
+        btnBrgy.classList.add('active-barangay');
+        btnMuni.classList.remove('active-municipal');
+        docSelect.innerHTML = `
+          <option value="Barangay Clearance">Barangay Clearance<\/option>
+          <option value="Barangay Certificate of Residency">Barangay Certificate of Residency<\/option>
+          <option value="Barangay Indigency Certificate">Barangay Indigency Certificate<\/option>
+          <option value="Barangay Business Clearance">Barangay Business Clearance<\/option>
+        `;
+        deptSelect.innerHTML = `
+          <option value="Barangay Office">Barangay Office<\/option>
+          <option value="Office of the Punong Barangay">Office of the Punong Barangay<\/option>
+          <option value="Barangay Secretary">Barangay Secretary<\/option>
+        `;
+      } else {
+        btnMuni.classList.add('active-municipal');
+        btnBrgy.classList.remove('active-barangay');
+        docSelect.innerHTML = `
+          <option value="Certificate of Residency">Certificate of Residency (Municipal)<\/option>
+          <option value="Certificate of Indigency">Certificate of Indigency (MSWDO)<\/option>
+          <option value="Mayor's Clearance">Mayor's Clearance<\/option>
+          <option value="Business Permit Clearance">Business Permit Clearance<\/option>
+        `;
+        deptSelect.innerHTML = `
+          <option value="Mayor's Office">Mayor's Office<\/option>
+          <option value="MSWDO">MSWDO<\/option>
+          <option value="Business Permits & Licensing">Business Permits &amp; Licensing<\/option>
+          <option value="Municipal Civil Registrar">Municipal Civil Registrar<\/option>
+        `;
+      }
+    }
+
+    function openNewRequestModal() {
+      document.getElementById('newRequestForm').reset();
+      setRequestScope('Barangay');
+      document.getElementById('newReqModalBackdrop').style.display = 'flex';
+    }
+
+    function closeNewRequestModal() {
+      document.getElementById('newReqModalBackdrop').style.display = 'none';
+    }
+
+    document.getElementById('newRequestForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const scope = document.getElementById('newReqScopeInput').value;
+      const resName = document.getElementById('newReqResidentName').value.trim();
+      const brgy = document.getElementById('newReqBarangay').value;
+      const docType = document.getElementById('newReqDocType').value;
+      const dept = document.getElementById('newReqDept').value;
+      const purpose = document.getElementById('newReqPurpose').value.trim();
+      const priority = document.getElementById('newReqPriority').value;
+      const newRef = 'DOC-2026-' + Math.floor(1050 + Math.random() * 8999);
+
+      const newEntry = {
+        reference: newRef,
+        residentName: resName,
+        barangay: brgy,
+        scope: scope,
+        documentType: docType,
+        department: dept,
+        releaseMode: scope === 'Barangay' ? 'Pickup at Barangay Hall' : 'Pickup at Municipal Hall / Digital',
+        filed: 'Nov 19 · Just now',
+        priority: priority,
+        status: 'New',
+        officeUpdateShort: 'Awaiting review',
+        officeUpdateLong: `Your ${scope} request for ${docType} has been received by ${dept}.`,
+        currentStage: `Current stage: Submitted to ${scope} Office`,
+        pickupStatus: 'Not ready yet',
+        paymentInfo: 'Online payment / Cash upon pickup',
+        description: purpose,
+        requirements: 'Valid Resident ID submitted via portal'
+      };
+
+      allDocRequests.unshift(newEntry);
+      saveSharedDocuments(allDocRequests);
+      selectedReference = newRef;
+      closeNewRequestModal();
+      renderTable();
+      populateDetails(allDocRequests[0]);
+      showToast(`New ${scope} Request Added (${newRef})`, `${resName} requested ${docType} under ${dept}.`);
+    });
+
+    function openCertificateModal(ref) {
+      selectedReference = ref;
+      const req = allDocRequests.find(r => r.reference === ref) || allDocRequests[0];
+      renderTable();
+      populateDetails(req);
+
+      const scope = getRequestScope(req);
+      const resNameUpper = (req.residentName || 'RESIDENT').toUpperCase();
+      const brgyName = req.barangay || 'Baras';
+      const zonePart = req.household ? `${req.household}, ` : '';
+      const fullAddress = `${zonePart}Barangay ${brgyName}, Canaman, Camarines Sur`;
+      const docTypeLower = (req.documentType || '').toLowerCase();
+
+      document.getElementById('certModalTopTitle').textContent = `${scope} Digital Preview · ${req.documentType} (${req.reference})`;
+      document.getElementById('certDocTitle').textContent = (req.documentType || 'CERTIFICATE OF RESIDENCY').toUpperCase();
+      document.getElementById('certDocRef').textContent = `Control No.: ${req.reference} · ${scope} Level`;
+      document.getElementById('certPurposeText').textContent = req.description || 'Official Verification and Record Purposes';
+      document.getElementById('certFooterRef').textContent = req.reference;
+      document.getElementById('certFooterPay').textContent = req.paymentInfo;
+      document.getElementById('certDigitalStatusBadge').textContent = req.status === 'Issued' ? 'Issued & Digitally Signed' : 'Draft Preview (Pending Issuance)';
+
+      if (scope === 'Barangay' || docTypeLower.includes('barangay')) {
+        document.getElementById('certOfficeHeader').textContent = `Office of the Punong Barangay · Barangay ${brgyName}`;
+        document.getElementById('certPara1').innerHTML =
+          `This is to certify that <span class="cert-highlight">${resNameUpper}<\/span>, of legal age, Filipino citizen, and a bonafide resident of <span class="cert-highlight">${fullAddress}<\/span>, is personally known to this Barangay Council to be a person of good moral character and a peaceful, law-abiding citizen of this community.`;
+        document.getElementById('certPara2').innerHTML =
+          `Based on the official blotter and records of <strong>Barangay ${brgyName}<\/strong>, the above-named individual has no pending case or derogatory record on file as of the date of issuance.`;
+        document.getElementById('certPlaceIssued').textContent = `Barangay ${brgyName}, Municipality of Canaman, Camarines Sur, Philippines`;
+        document.getElementById('certSignatoryName').textContent = 'HON. PUNONG BARANGAY';
+        document.getElementById('certSignatoryRole').textContent = `Barangay Captain · Brgy. ${brgyName}, Canaman`;
+      } else if (docTypeLower.includes('indigency')) {
+        document.getElementById('certOfficeHeader').textContent = 'Municipal Social Welfare & Development Office (MSWDO)';
+        document.getElementById('certPara1').innerHTML =
+          `This is to certify that <span class="cert-highlight">${resNameUpper}<\/span>, of legal age, Filipino citizen, and a bonafide resident of <span class="cert-highlight">${fullAddress}<\/span>, belongs to an indigent family in this municipality whose household income falls below the poverty threshold.`;
+        document.getElementById('certPara2').innerHTML =
+          `Based on the social case assessment and official records of the <strong>${req.department}<\/strong>, the above-named individual is qualified to avail of medical, educational, burial, or financial assistance programs.`;
+        document.getElementById('certPlaceIssued').textContent = 'Municipal Hall, Municipality of Canaman, Camarines Sur, Philippines';
+        document.getElementById('certSignatoryName').textContent = 'MSWDO OFFICER';
+        document.getElementById('certSignatoryRole').textContent = 'Municipal Social Welfare & Development Officer';
+      } else {
+        document.getElementById('certOfficeHeader').textContent = `${req.department} · Municipality of Canaman`;
+        document.getElementById('certPara1').innerHTML =
+          `This is to certify that <span class="cert-highlight">${resNameUpper}<\/span>, of legal age, Filipino citizen, and a bonafide resident of <span class="cert-highlight">${fullAddress}<\/span>, is personally known to this office to be of good moral character and a law-abiding member of the community.`;
+        document.getElementById('certPara2').innerHTML =
+          `Based on the official municipal records of the <strong>${req.department}<\/strong>, the above-named person has been residing continuously at the stated address and has no derogatory record on file.`;
+        document.getElementById('certPlaceIssued').textContent = 'Municipal Hall, Municipality of Canaman, Camarines Sur, Philippines';
+        document.getElementById('certSignatoryName').textContent = 'HON. NELSON M. LEGASPI';
+        document.getElementById('certSignatoryRole').textContent = 'Municipal Mayor · Municipality of Canaman';
+      }
+
+      document.getElementById('certModalBackdrop').style.display = 'flex';
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certModalBackdrop').style.display = 'none';
+    }
+
+    function downloadCertificateWord() {
+      const office = document.getElementById('certOfficeHeader').textContent;
+      const docTitle = document.getElementById('certDocTitle').textContent;
+      const docRef = document.getElementById('certDocRef').textContent;
+      const p1 = document.getElementById('certPara1').innerHTML;
+      const p2 = document.getElementById('certPara2').innerHTML;
+      const purpose = document.getElementById('certPurposeText').textContent;
+      const issueDate = document.getElementById('certIssueDate').textContent;
+      const place = document.getElementById('certPlaceIssued').textContent;
+      const sigName = document.getElementById('certSignatoryName').textContent;
+      const sigRole = document.getElementById('certSignatoryRole').textContent;
+
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+        <head><meta charset="utf-8"><title>${docTitle}<\/title><\/head>
+        <body style="font-family: Georgia, serif; padding: 30px; color: #0f172a;">
+          <div style="border: 2px solid #1e3a8a; padding: 28px;">
+            <div style="text-align: center; border-bottom: 2px solid #0b5ed7; padding-bottom: 12px; margin-bottom: 18px;">
+              <p style="margin:0; font-size:12px;">REPUBLIC OF THE PHILIPPINES · PROVINCE OF CAMARINES SUR<\/p>
+              <h2 style="margin:4px 0; color:#0b5ed7;">MUNICIPALITY OF CANAMAN<\/h2>
+              <p style="margin:0; font-size:13px; font-weight:bold;">${office}<\/p>
+            <\/div>
+            <h1 style="text-align:center; letter-spacing:2px; margin-bottom:4px;">${docTitle}<\/h1>
+            <p style="text-align:center; font-size:12px; color:#0b5ed7; font-weight:bold; margin-bottom:20px;">${docRef}<\/p>
+            <p style="font-weight:bold; margin-bottom:14px;">TO WHOM IT MAY CONCERN:<\/p>
+            <p style="text-align:justify; text-indent:36px; line-height:1.75; margin-bottom:14px;">${p1}<\/p>
+            <p style="text-align:justify; text-indent:36px; line-height:1.75; margin-bottom:14px;">${p2}<\/p>
+            <p style="text-align:justify; text-indent:36px; line-height:1.75; margin-bottom:14px;">This certification is issued upon the request of the interested party for <u><strong>${purpose}<\/strong><\/u> and for whatever legal purpose it may serve.<\/p>
+            <p style="text-align:justify; text-indent:36px; line-height:1.75; margin-bottom:36px;">Issued this <u><strong>${issueDate}<\/strong><\/u> at the ${place}.<\/p>
+            <div style="text-align:right; margin-top:40px;">
+              <p style="display:inline-block; border-top:1.5px solid #000; padding-top:4px; font-weight:bold; margin:0;">${sigName}<\/p><br/>
+              <span style="font-size:12px; font-style:italic;">${sigRole}<\/span>
+            <\/div>
+          <\/div>
+        <\/body><\/html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = (selectedReference || 'Canaman_Certificate') + '.doc';
+      link.click();
+    }
+
+    document.getElementById('certModalBackdrop').addEventListener('click', function(e) {
+      if (e.target === this) closeCertificateModal();
+    });
+
+    document.getElementById('newReqModalBackdrop').addEventListener('click', function(e) {
+      if (e.target === this) closeNewRequestModal();
+    });
+
+    function showToast(title, message) {
+      const banner = document.getElementById('adminToastBanner');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = message;
+      banner.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function adminIssueReadyPickup() {
+      const idx = allDocRequests.findIndex(r => r.reference === selectedReference);
+      if (idx === -1) return;
+      const scope = getRequestScope(allDocRequests[idx]);
+      const hallName = scope === 'Barangay' ? 'Barangay Hall' : 'Municipal Hall';
+
+      allDocRequests[idx].status = 'Issued';
+      allDocRequests[idx].pickupStatus = 'Ready for pickup';
+      allDocRequests[idx].officeUpdateShort = 'Ready for pickup';
+      allDocRequests[idx].officeUpdateLong = `Your document is ready! Check your account or just proceed to ${hallName}.`;
+      allDocRequests[idx].currentStage = 'Current stage: Issued & Ready for Pickup';
+
+      saveSharedDocuments(allDocRequests);
+      renderTable();
+      populateDetails(allDocRequests[idx]);
+      showToast(
+        `Issued & Notified ${allDocRequests[idx].residentName} (${allDocRequests[idx].reference})`,
+        `"Your document is ready! Check your account or just proceed to ${hallName}."`
+      );
+    }
+
+    function adminIssueDigitalCopy() {
+      const idx = allDocRequests.findIndex(r => r.reference === selectedReference);
+      if (idx === -1) return;
+
+      allDocRequests[idx].status = 'Issued';
+      allDocRequests[idx].releaseMode = 'Digital Copy (PDF Download)';
+      allDocRequests[idx].pickupStatus = 'Digital copy ready';
+      allDocRequests[idx].officeUpdateShort = 'Digital copy ready';
+      allDocRequests[idx].officeUpdateLong = 'Your digital document is ready! You can now download your official copy from your account.';
+      allDocRequests[idx].currentStage = 'Current stage: Issued & Digital Copy Released';
+
+      saveSharedDocuments(allDocRequests);
+      renderTable();
+      populateDetails(allDocRequests[idx]);
+      showToast(
+        `Digital Copy Released to ${allDocRequests[idx].residentName} (${allDocRequests[idx].reference})`,
+        '"Your digital document is ready for download!"'
+      );
+    }
+
+    function adminRequestOnlinePayment() {
+      const idx = allDocRequests.findIndex(r => r.reference === selectedReference);
+      if (idx === -1) return;
+
+      allDocRequests[idx].status = 'Assigned';
+      allDocRequests[idx].pickupStatus = 'Pay online first';
+      allDocRequests[idx].paymentInfo = 'Online payment (Unpaid - Waiting for Ref No.)';
+      allDocRequests[idx].officeUpdateShort = 'Pay online first';
+      allDocRequests[idx].officeUpdateLong = 'Your request is approved! Please settle your online payment via GCash/Maya (0917-884-2026) first before going to the office or downloading your copy.';
+      allDocRequests[idx].currentStage = 'Current stage: Approved - Waiting for Resident Online Payment';
+
+      syncPaymentRecord(allDocRequests[idx], 'Pending');
+      saveSharedDocuments(allDocRequests);
+      renderTable();
+      populateDetails(allDocRequests[idx]);
+      showToast(
+        `Payment Notice Sent to ${allDocRequests[idx].residentName}`,
+        '"Your request is approved! Please pay via GCash/Maya (0917-884-2026) first."'
+      );
+    }
+
+    function adminSetInProgress() {
+      const idx = allDocRequests.findIndex(r => r.reference === selectedReference);
+      if (idx === -1) return;
+
+      allDocRequests[idx].status = 'In progress';
+      allDocRequests[idx].officeUpdateShort = 'Verifying Resident ID';
+      allDocRequests[idx].officeUpdateLong = 'The office is currently verifying your Resident ID and records.';
+      allDocRequests[idx].currentStage = 'Current stage: Verification in progress';
+
+      saveSharedDocuments(allDocRequests);
+      renderTable();
+      populateDetails(allDocRequests[idx]);
+      showToast(
+        `Status Updated (${allDocRequests[idx].reference})`,
+        'Marked as In progress — Verifying Resident ID & Records.'
+      );
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('scopeFilter').addEventListener('change', renderTable);
+    document.getElementById('statusFilter').addEventListener('change', renderTable);
+    document.getElementById('priorityFilter').addEventListener('change', renderTable);
+
+    window.addEventListener('storage', function(e) {
+      if (e.key === STORAGE_KEY || e.key === RESIDENTS_STORAGE_KEY) {
+        renderTable();
+        const current = allDocRequests.find(r => r.reference === selectedReference) || allDocRequests[0];
+        populateDetails(current);
+      }
+    });
+
+    renderTable();
+    populateDetails(allDocRequests[0]);
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Request Portal - Municipal Government of Canaman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <!-- Left Panel with Soft Light Wash Municipal Hall Photo -->
+  <section class="left-panel">
+    <div class="brand-hero">
+      <h1 class="portal-title">E-Request Portal</h1>
+      <p class="portal-sub">Request municipal documents and track their status from one trusted resident portal.</p>
+    </div>
+
+    <div class="left-footer">
+      <span class="status-dot"></span>
+      <span>Official digital service of the Municipal Government of Canaman</span>
+    </div>
+  </section>
+
+  <!-- Right Panel: Sign In Form -->
+  <section class="right-panel">
+    <div class="form-wrapper">
+      <p class="welcome-kicker">Welcome back</p>
+      <h2 class="login-heading">Sign in to your account</h2>
+      <p class="login-sub">Sign in to request a document or track your existing requests.</p>
+
+      <div id="loginError" class="error-msg">Invalid username or password.</div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Username</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <input type="text" id="loginEmail" class="form-control" placeholder="admin" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+          </div>
+        </div>
+
+        <div class="options-row">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="link-dark" onclick="alert('Please contact the Municipal IT Administrator to reset your password.'); return false;">Forgot password?</a>
+        </div>
+
+        <button type="submit" id="signInSubmitBtn" class="btn-signin">Sign in</button>
+      </form>
+
+      <!-- Doherty Threshold Example Box -->
+      <div class="doherty-card">
+        <div class="doherty-header">
+          <span class="doherty-title"><span class="doherty-dot"></span> Doherty Threshold example</span>
+          <span class="doherty-tag">Idle + feedback</span>
+        </div>
+
+        <div class="doherty-grid">
+          <div class="state-box">
+            <p class="state-kicker">Idle state</p>
+            <p class="state-desc">Normal sign-in form</p>
+            <div class="mini-btn">Sign in</div>
+          </div>
+
+          <div class="state-box">
+            <p class="state-kicker">Feedback state</p>
+            <p class="state-desc">Signing in...</p>
+            <div class="mini-btn feedback"><span class="btn-pulse-dot"></span> Signing in...</div>
+          </div>
+        </div>
+
+        <p class="doherty-foot">Compact loading state provides instant feedback while keeping the normal sign-in form fully available.</p>
+      </div>
+
+      <p class="signup-prompt">
+        New to E-Request? <a href="register.html" class="link-dark">Create an account</a>
+      </p>
+    </div>
+
+    <p class="right-footer">Your information is protected and used only for municipal transactions.</p>
+  </section>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value.trim();
+      const errorBox = document.getElementById('loginError');
+      const btn = document.getElementById('signInSubmitBtn');
+
+      if (!username || !pass) {
+        errorBox.textContent = 'Please enter your username and password.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      if (username !== 'admin' || (pass !== 'admin 123' && pass !== 'admin123')) {
+        errorBox.textContent = 'Invalid username or password. Access denied.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      errorBox.style.display = 'none';
+      btn.disabled = true;
+      btn.innerHTML = '<span class="btn-pulse-dot"></span> Signing in...';
+
+      setTimeout(function() {
+        window.location.href = 'dashboard.html';
+      }, 350);
+    });
+  </script>
+</body>
+</html>

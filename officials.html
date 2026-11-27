@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal of Canaman - Officials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/officials.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="brand-seal">
+          <img src="canaman logo.png" alt="Municipal of Canaman Logo">
+        </div>
+        <div>
+          <p class="brand-title">Municipal of Canaman</p>
+          <p class="brand-sub">Operations portal</p>
+        </div>
+      </a>
+
+      <p class="workspace-label">Workspace</p>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Home</span>
+          </span>
+        </a>
+
+        <a href="announcements.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Events &amp; Announcement</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Requests</span>
+          </span>
+        </a>
+
+        <a href="officials.html" class="nav-item active">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Officials</span>
+          </span>
+          <span class="active-dot"></span>
+        </a>
+
+        <a href="residents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Residents</span>
+          </span>
+        </a>
+
+        <a href="payments.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payments</span>
+          </span>
+        </a>
+
+        <a href="reports.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reports</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Received Documents</span>
+          </span>
+        </a>
+
+        <a href="index.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="header-row">
+      <div>
+        <h1 class="page-title">Officials</h1>
+        <p class="page-sub">Manage appointments, duty availability, and municipal or barangay assignments in Canaman.</p>
+      </div>
+      <button type="button" class="btn-primary" onclick="openOfficialModal()">+ Add official</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <p class="stat-label">Total officials</p>
+        <p class="stat-val"><span id="totalOfficialsCount">6</span><span class="stat-note" id="newOfficialsNote">+0 newly added</span></p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Available this week</p>
+        <p class="stat-val"><span id="availableOfficialsCount">4</span><span class="stat-note" id="availablePercentNote">67% of roster</span></p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Assigned duties</p>
+        <p class="stat-val"><span id="assignedDutiesCount">6</span><span class="stat-note">next 7 days</span></p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">On leave / expiring</p>
+        <p class="stat-val" id="leaveOfficialsCount">1</p>
+      </div>
+    </div>
+
+    <div class="content-split">
+      <div class="table-card">
+        <div class="filter-bar">
+          <input type="text" id="officialSearchInput" class="search-input" placeholder="Search officials by name, role, or ID..." oninput="renderOfficialsTable()" />
+          <select id="officialRoleFilter" class="filter-select" onchange="renderOfficialsTable()">
+            <option value="ALL">All roles</option>
+            <option value="Municipal Mayor">Municipal Mayor</option>
+            <option value="Vice Mayor">Vice Mayor</option>
+            <option value="Barangay Captain">Barangay Captain</option>
+            <option value="Barangay Secretary">Barangay Secretary</option>
+            <option value="Barangay Kagawad">Barangay Kagawad</option>
+            <option value="SK Chairperson">SK Chairperson</option>
+          </select>
+          <select id="officialStatusFilter" class="filter-select" onchange="renderOfficialsTable()">
+            <option value="ALL">All status</option>
+            <option value="Available">Available</option>
+            <option value="On duty">On duty</option>
+            <option value="On leave">On leave</option>
+          </select>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Official</th>
+              <th>Appointment &amp; Term</th>
+              <th>Status</th>
+              <th>Next Assignment</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="officialsTableBody"></tbody>
+        </table>
+      </div>
+
+      <aside class="detail-drawer" id="officialDrawer">
+        <div class="drawer-top">
+          <div>
+            <p class="official-name" id="drawerOffName" style="font-size:1rem;">Hon. Nelson M. Legaspi</p>
+            <p class="official-meta" id="drawerOffRole">Municipal Mayor &bull; OFF-1001</p>
+          </div>
+          <button type="button" class="drawer-close" onclick="closeOfficialDrawer()">&times;</button>
+        </div>
+        <div class="drawer-field">
+          <p class="drawer-label">Appointment &amp; Term</p>
+          <p class="drawer-val" id="drawerOffTerm">Term 2025–2028 · E-Signatory</p>
+        </div>
+        <div class="drawer-field">
+          <p class="drawer-label">Current Duty Status</p>
+          <p class="drawer-val" id="drawerOffStatus">Available</p>
+        </div>
+        <div class="drawer-field">
+          <p class="drawer-label">Next Scheduled Assignment</p>
+          <p class="drawer-val" id="drawerOffNext">Municipal Council Session · Nov 20 · 9:00 AM</p>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn-primary" style="justify-content:center;" id="drawerSwitchStatusBtn">Cycle Duty Status</button>
+          <button type="button" class="btn-outline" style="color:#b91c1c;border-color:#fecaca;" id="drawerDeleteOffBtn">Remove Official</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="officialModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title">Add Municipal / Barangay Official</h3>
+      <form id="addOfficialForm">
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" id="offName" class="form-control" placeholder="e.g. Hon. Elena Santos" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role / Position *</label>
+          <select id="offRole" class="form-control">
+            <option value="Barangay Captain">Barangay Captain</option>
+            <option value="Barangay Secretary">Barangay Secretary</option>
+            <option value="Barangay Kagawad">Barangay Kagawad</option>
+            <option value="SK Chairperson">SK Chairperson</option>
+            <option value="Municipal Mayor">Municipal Mayor</option>
+            <option value="Vice Mayor">Vice Mayor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Barangay / Term Details *</label>
+          <input type="text" id="offTerm" class="form-control" placeholder="e.g. Brgy. San Roque · Term 2023–2026" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="offStatus" class="form-control">
+            <option value="Available">Available</option>
+            <option value="On duty">On duty</option>
+            <option value="On leave">On leave</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Next Assignment *</label>
+          <input type="text" id="offNext" class="form-control" placeholder="e.g. Barangay Clearance Signing" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Schedule Date &amp; Time</label>
+          <input type="text" id="offSchedule" class="form-control" placeholder="e.g. Nov 26 · 9:00 AM" value="Nov 26 · 9:00 AM" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeOfficialModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Save Official</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const OFFICIALS_KEY = 'erequest_officials_v1';
+    let selectedOfficialId = null;
+
+    const ORIGINAL_OFFICIALS = [
+      {
+        id: 'OFF-1001',
+        initials: 'NL',
+        name: 'Hon. Nelson M. Legaspi',
+        role: 'Municipal Mayor',
+        term: 'Term 2025–2028 · E-Signatory',
+        status: 'Available',
+        next: 'Municipal Council Session',
+        schedule: 'Nov 20 · 9:00 AM',
+        isNew: false
+      },
+      {
+        id: 'OFF-1042',
+        initials: 'RR',
+        name: 'Hon. Ramon Rivera',
+        role: 'Barangay Captain',
+        term: 'Brgy. Baras · Term 2023–2026',
+        status: 'Available',
+        next: 'Barangay Clearance Signing',
+        schedule: 'Nov 19 · 8:30 AM',
+        isNew: false
+      },
+      {
+        id: 'OFF-1088',
+        initials: 'CM',
+        name: 'Clarissa Mendoza',
+        role: 'Barangay Secretary',
+        term: 'Brgy. San Vicente · Verified',
+        status: 'On duty',
+        next: 'e-Request Document Verification',
+        schedule: 'Today · 1:00 PM',
+        isNew: false
+      },
+      {
+        id: 'OFF-1002',
+        initials: 'AV',
+        name: 'Hon. Arturo Villafuerte',
+        role: 'Vice Mayor',
+        term: 'Sangguniang Bayan · Term 2025–2028',
+        status: 'Available',
+        next: 'Ordinance Committee Hearing',
+        schedule: 'Nov 21 · 10:00 AM',
+        isNew: false
+      },
+      {
+        id: 'OFF-1114',
+        initials: 'MT',
+        name: 'Hon. Marisol Tolentino',
+        role: 'Barangay Kagawad',
+        term: 'Brgy. Dinaga · ID expires Dec 2026',
+        status: 'Available',
+        next: 'Peace & Order Desk Duty',
+        schedule: 'Nov 22 · 8:00 AM',
+        isNew: false
+      },
+      {
+        id: 'OFF-1150',
+        initials: 'KC',
+        name: 'Kevin Castor',
+        role: 'SK Chairperson',
+        term: 'Brgy. Haring · Youth Council',
+        status: 'On leave',
+        next: 'Youth Sports & Assistance Desk',
+        schedule: 'Nov 25 · 2:00 PM',
+        isNew: false
+      }
+    ];
+
+    function getOfficialsList() {
+      let stored = null;
+      try {
+        stored = JSON.parse(localStorage.getItem(OFFICIALS_KEY));
+      } catch (e) {}
+
+      if (!Array.isArray(stored) || stored.length === 0) {
+        localStorage.setItem(OFFICIALS_KEY, JSON.stringify(ORIGINAL_OFFICIALS));
+        return [...ORIGINAL_OFFICIALS];
+      }
+      return stored;
+    }
+
+    function renderOfficialsTable() {
+      const list = getOfficialsList();
+      const query = (document.getElementById('officialSearchInput').value || '').toLowerCase();
+      const roleFilter = document.getElementById('officialRoleFilter').value;
+      const statusFilter = document.getElementById('officialStatusFilter').value;
+
+      const availCount = list.filter(o => o.status === 'Available').length;
+      const newCount = list.filter(o => o.isNew).length;
+      const pct = list.length ? Math.round((availCount / list.length) * 100) : 0;
+
+      document.getElementById('totalOfficialsCount').textContent = list.length;
+      document.getElementById('newOfficialsNote').textContent = `+${newCount} newly added`;
+      document.getElementById('availableOfficialsCount').textContent = availCount;
+      document.getElementById('availablePercentNote').textContent = `${pct}% of roster`;
+      document.getElementById('assignedDutiesCount').textContent = list.length;
+      document.getElementById('leaveOfficialsCount').textContent = list.filter(o => o.status === 'On leave').length;
+
+      const filtered = list.filter(o => {
+        const matchQuery =
+          (o.name || '').toLowerCase().includes(query) ||
+          (o.role || '').toLowerCase().includes(query) ||
+          (o.id || '').toLowerCase().includes(query) ||
+          (o.term || '').toLowerCase().includes(query);
+        const matchRole = roleFilter === 'ALL' || o.role === roleFilter;
+        const matchStatus = statusFilter === 'ALL' || o.status === statusFilter;
+        return matchQuery && matchRole && matchStatus;
+      });
+
+      const tbody = document.getElementById('officialsTableBody');
+      tbody.innerHTML = filtered.map(o => {
+        const pillClass = o.status === 'Available' ? 'status-available' : o.status === 'On duty' ? 'status-duty' : 'status-leave';
+        const isSelected = selectedOfficialId === o.id ? 'selected-row' : '';
+        const initials = o.initials || (o.name || 'OF').replace(/^Hon\.\s*/i, '').split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        return `
+          <tr class="${isSelected}" onclick="openOfficialDrawer('${o.id}')">
+            <td>
+              <div class="official-cell">
+                <div class="avatar-circle">${initials}</div>
+                <div>
+                  <p class="official-name">${o.name}</p>
+                  <p class="official-meta">${o.role} &bull; ${o.id}</p>
+                </div>
+              </div>
+            </td>
+            <td>${o.term}</td>
+            <td><span class="status-pill ${pillClass}"><span class="dot"></span>${o.status}</span></td>
+            <td>
+              <p style="font-weight:700;">${o.next}</p>
+              <p class="official-meta">${o.schedule || 'Nov 20 · 9:00 AM'}</p>
+            </td>
+            <td>
+              <button type="button" class="btn-dots" onclick="event.stopPropagation(); openOfficialDrawer('${o.id}')">&bull;&bull;&bull;</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openOfficialDrawer(id) {
+      const list = getOfficialsList();
+      const off = list.find(o => o.id === id);
+      if (!off) return;
+
+      selectedOfficialId = id;
+      document.getElementById('drawerOffName').textContent = off.name;
+      document.getElementById('drawerOffRole').textContent = `${off.role} · ${off.id}`;
+      document.getElementById('drawerOffTerm').textContent = off.term;
+      document.getElementById('drawerOffStatus').textContent = off.status;
+      document.getElementById('drawerOffNext').textContent = `${off.next} · ${off.schedule || 'Nov 20 · 9:00 AM'}`;
+
+      document.getElementById('drawerSwitchStatusBtn').onclick = () => {
+        const order = ['Available', 'On duty', 'On leave'];
+        off.status = order[(order.indexOf(off.status) + 1) % order.length];
+        localStorage.setItem(OFFICIALS_KEY, JSON.stringify(list));
+        openOfficialDrawer(id);
+        renderOfficialsTable();
+      };
+
+      document.getElementById('drawerDeleteOffBtn').onclick = () => {
+        if (confirm(`Remove ${off.name} from the officials roster?`)) {
+          const updated = list.filter(item => item.id !== id);
+          localStorage.setItem(OFFICIALS_KEY, JSON.stringify(updated));
+          closeOfficialDrawer();
+          renderOfficialsTable();
+        }
+      };
+
+      document.getElementById('officialDrawer').classList.add('open');
+      renderOfficialsTable();
+    }
+
+    function closeOfficialDrawer() {
+      selectedOfficialId = null;
+      document.getElementById('officialDrawer').classList.remove('open');
+      renderOfficialsTable();
+    }
+
+    function openOfficialModal() {
+      document.getElementById('officialModal').classList.add('show');
+    }
+
+    function closeOfficialModal() {
+      document.getElementById('officialModal').classList.remove('show');
+      document.getElementById('addOfficialForm').reset();
+    }
+
+    document.getElementById('addOfficialForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const list = getOfficialsList();
+      const name = document.getElementById('offName').value.trim();
+      const words = name.replace(/^Hon\.\s*/i, '').split(' ');
+      const initials = ((words[0]?.[0] || 'O') + (words[words.length - 1]?.[0] || 'F')).toUpperCase();
+
+      list.unshift({
+        id: 'OFF-' + Math.floor(1200 + Math.random() * 800),
+        initials,
+        name,
+        role: document.getElementById('offRole').value,
+        term: document.getElementById('offTerm').value.trim(),
+        status: document.getElementById('offStatus').value,
+        next: document.getElementById('offNext').value.trim(),
+        schedule: document.getElementById('offSchedule').value.trim() || 'Nov 26 · 9:00 AM',
+        isNew: true
+      });
+      localStorage.setItem(OFFICIALS_KEY, JSON.stringify(list));
+      closeOfficialModal();
+      renderOfficialsTable();
+    });
+
+    document.addEventListener('DOMContentLoaded', renderOfficialsTable);
+  </script>
+</body>
+</html>

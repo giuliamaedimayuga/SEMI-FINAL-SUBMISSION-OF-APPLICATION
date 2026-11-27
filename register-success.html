@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Request Portal - Account Created</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/register-success.css">
+</head>
+<body>
+
+  <div class="split-container">
+    <section class="left-panel">
+      <div class="left-inner">
+        <div class="image-card">
+          <img src="loginpicture.png" alt="Municipal Government of Canaman" />
+          <div class="municipality-badge">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Municipal of Canaman</span>
+          </div>
+        </div>
+
+        <h1 class="portal-title">E-Request Portal</h1>
+        <p class="portal-subtitle">
+          Create a resident account to request municipal documents and track your requests online.
+        </p>
+        <p class="portal-subtext-2">
+          Use your account to request documents, track requests, and access your resident portal anytime.
+        </p>
+
+        <p class="popular-label">Popular Services</p>
+        <div class="service-pills">
+          <span class="service-pill">Barangay Clearance</span>
+          <span class="service-pill">Business Permit</span>
+          <span class="service-pill">Birth Certificate</span>
+          <span class="service-pill">Health Certificate</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <div class="content-wrapper">
+        <a href="index.html" class="btn-login-page">Login Page</a>
+
+        <h2 class="success-heading">Your account has been successfully created.</h2>
+        <p class="success-subtext">
+          You now have secure access to the resident portal. Sign in to request documents, view request updates, and manage your account.
+        </p>
+
+        <div class="summary-card">
+          <p class="summary-label">Account Summary</p>
+          <p class="summary-text">
+            Your resident portal is ready. You can sign in now to request documents, track request status, and review your request history.
+          </p>
+          <div class="credentials-box" id="credentialsInfo"></div>
+        </div>
+
+        <p class="next-steps-label">Next Steps</p>
+        <div class="step-list">
+          <div class="step-item">
+            <span class="step-number">1</span>
+            <p class="step-text">Sign in to the resident portal using the same email and password you just created.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">2</span>
+            <p class="step-text">Choose the document you need, complete the request form, and submit it for processing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const newlyRegistered = JSON.parse(localStorage.getItem('erequest_newly_registered'));
+    const credentialsBox = document.getElementById('credentialsInfo');
+
+    if (newlyRegistered) {
+      credentialsBox.innerHTML = `
+        <strong>Name:</strong> ${newlyRegistered.fullName}<br>
+        <strong>Login Email:</strong> ${newlyRegistered.email}<br>
+        <strong>Password:</strong> ${newlyRegistered.password}
+      `;
+    } else {
+      credentialsBox.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

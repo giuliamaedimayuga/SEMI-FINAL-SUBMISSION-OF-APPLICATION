@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal of Canaman - Payments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/payments.css" />
+</head>
+<body>
+
+  <!-- Shared 240px Fixed Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="brand-seal">
+          <img src="canaman logo.png" alt="Municipal of Canaman Logo" />
+        </div>
+        <div>
+          <p class="brand-title">Municipal of Canaman</p>
+          <p class="brand-sub">Operations portal</p>
+        </div>
+      </a>
+
+      <p class="workspace-label">Workspace</p>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Home</span>
+          </span>
+        </a>
+
+        <a href="announcements.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Events &amp; Announcement</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Requests</span>
+          </span>
+        </a>
+
+        <a href="officials.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Officials</span>
+          </span>
+        </a>
+
+        <a href="residents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Residents</span>
+          </span>
+        </a>
+
+        <a href="payments.html" class="nav-item active">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payments</span>
+          </span>
+          <span class="active-dot"></span>
+        </a>
+
+        <a href="reports.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reports</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Received Documents</span>
+          </span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-area">
+    <!-- Header Area -->
+    <div class="header-row">
+      <div>
+        <p class="breadcrumb-kicker">Finance / Municipal Collections</p>
+        <h1 class="page-title">Payments &amp; collections</h1>
+        <p class="page-sub">Monitor municipal fee collections, verify GCash/Maya references, and record walk-in payments.</p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-outline" onclick="exportPaymentsCSV()">Export CSV</button>
+        <button type="button" class="btn-primary" onclick="openWalkInPaymentModal()">+ Record payment</button>
+      </div>
+    </div>
+
+    <!-- 4 Summary KPI Cards (Matched to Friend's Stat Card System) -->
+    <section class="stats-row" aria-label="Payment summary statistics">
+      <div class="stat-card">
+        <p class="stat-label">Paid transactions</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="paidCountVal">0</span>
+          <span class="stat-note text-green" id="paidPercentNote">0% settled</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Pending verification</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="pendingCountVal">0</span>
+          <span class="stat-note text-amber">requires review</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Total collected</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="totalCollectedVal">&#8369;0.00</span>
+          <span class="stat-note text-green">verified</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Pending / Unpaid fees</p>
+        <div class="stat-bottom">
+          <span class="stat-val" id="pendingAmountVal">&#8369;0.00</span>
+          <span class="stat-note" id="totalTxCountNote">0 total entries</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Payments Table Card -->
+    <section class="table-card">
+      <div class="table-header-bar">
+        <div>
+          <h2 class="table-title">Recent payment transactions</h2>
+          <p class="table-sub" id="tableCountSubtitle">Synced with resident document requests &amp; municipal treasury</p>
+        </div>
+
+        <div class="filter-controls">
+          <input
+            type="text"
+            id="paymentSearchInput"
+            class="search-input"
+            placeholder="Search reference, resident, or service..."
+            oninput="resetAndRenderPayments()"
+          />
+
+          <select id="paymentStatusFilter" class="filter-select" onchange="resetAndRenderPayments()">
+            <option value="ALL">All statuses</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Failed">Failed</option>
+          </select>
+
+          <select id="paymentMethodFilter" class="filter-select" onchange="resetAndRenderPayments()">
+            <option value="ALL">All methods</option>
+            <option value="GCash">GCash</option>
+            <option value="Maya">Maya</option>
+            <option value="Landbank">Landbank</option>
+            <option value="Cash">Cash / Walk-in</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table id="paymentsTable">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Resident</th>
+              <th>Service / Document</th>
+              <th>Date &amp; Time</th>
+              <th>Method</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="paymentsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-footer-bar">
+        <span id="paymentsPaginationInfo">Showing 0–0 of 0 payments</span>
+
+        <div class="pagination-controls" id="paginationControls"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Admin Payment Verification & Official Receipt Panel -->
+    <div class="bottom-panel-header">
+      <div>
+        <h2 class="panel-title">Admin Payment Verification &amp; Receipt Panel</h2>
+        <p class="panel-sub">Click any transaction row above to verify online payment reference, update status, or clear resident balance.</p>
+      </div>
+      <div class="panel-status-tags">
+        <span id="panelTopStatus">Paid</span>
+        <span id="panelTopMethod">GCash</span>
+      </div>
+    </div>
+
+    <div class="verification-card">
+      <div>
+        <div class="detail-block">
+          <p class="detail-kicker">Payment Reference &amp; Linked Request</p>
+          <p class="detail-value-lg" id="panelPayRef">PAY-2026-09184</p>
+        </div>
+        <div class="detail-block">
+          <p class="detail-kicker">Resident Name &amp; Barangay</p>
+          <p class="detail-value" id="panelPayResident">Maria Clara Santos</p>
+          <p class="detail-sub" id="panelPayService">Business Permit Renewal · Sep 24, 2026 · 10:42 AM</p>
+        </div>
+        <div class="detail-block">
+          <p class="detail-kicker">Payment Channel &amp; Reference Note</p>
+          <p class="detail-value" id="panelPayMethodNote">GCash · Official Receipt Verified</p>
+        </div>
+      </div>
+
+      <div class="action-box">
+        <div>
+          <p class="detail-value" style="margin-bottom:0.2rem;">Manage Transaction &amp; Collection Status</p>
+          <p class="detail-sub" id="panelStatusSummary">Amount: &#8369;4,500.00 · Status: Paid</p>
+        </div>
+
+        <div class="action-buttons-row">
+          <button type="button" class="btn-primary" id="btnMarkPaid">Confirm / Mark Paid</button>
+          <button type="button" class="btn-outline" id="btnMarkPending">Set Pending</button>
+          <button type="button" class="btn-danger-outline" id="btnMarkFailed">Flag Failed</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Record Walk-in / Manual Payment Modal -->
+  <div class="modal-backdrop" id="walkInPaymentModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">Record Municipal Payment</h3>
+          <p class="modal-sub">Encode a walk-in cash receipt or manual online transfer.</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeWalkInPaymentModal()">&times;</button>
+      </div>
+
+      <form id="walkInPaymentForm">
+        <div class="f-group">
+          <label class="f-label" for="payResidentName">Resident full name *</label>
+          <input type="text" id="payResidentName" class="f-control" placeholder="e.g. Juan Dela Cruz" required />
+        </div>
+
+        <div class="fields-2col">
+          <div class="f-group">
+            <label class="f-label" for="payServiceSelect">Document / Service *</label>
+            <select id="payServiceSelect" class="f-control" onchange="autoFillServiceFee()">
+              <option value="Barangay Clearance" data-fee="50">Barangay Clearance (&#8369;50.00)</option>
+              <option value="Certificate of Residency" data-fee="50">Certificate of Residency (&#8369;50.00)</option>
+              <option value="Business Permit Renewal" data-fee="4500">Business Permit Renewal (&#8369;4,500.00)</option>
+              <option value="Building Permit" data-fee="8750">Building Permit (&#8369;8,750.00)</option>
+              <option value="Tricycle Franchise" data-fee="2300">Tricycle Franchise (&#8369;2,300.00)</option>
+              <option value="Waste Collection Request" data-fee="350">Waste Collection Request (&#8369;350.00)</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="payAmountInput">Amount (&#8369;) *</label>
+            <input type="number" step="0.01" min="0" id="payAmountInput" class="f-control" value="50.00" required />
+          </div>
+        </div>
+
+        <div class="fields-2col">
+          <div class="f-group">
+            <label class="f-label" for="payMethodSelect">Payment method *</label>
+            <select id="payMethodSelect" class="f-control">
+              <option value="Cash">Cash (Municipal Treasury)</option>
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="Landbank">Landbank</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label class="f-label" for="payStatusSelect">Payment status *</label>
+            <select id="payStatusSelect" class="f-control">
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label class="f-label" for="payRefNotes">Reference / OR number (optional)</label>
+          <input type="text" id="payRefNotes" class="f-control" placeholder="e.g. OR-884120 or GCash Ref #102938" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" onclick="closeWalkInPaymentModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Save Payment Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const PAYMENTS_STORAGE_KEY = 'erequest_payments_v1';
+    const DOCS_STORAGE_KEY = 'erequest_shared_documents';
+    const RESIDENTS_STORAGE_KEY = 'erequest_directory_residents_v4';
+
+    let selectedPaymentRef = null;
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 6;
+
+    const DEFAULT_PAYMENTS = [
+      {
+        reference: 'PAY-2026-09184',
+        resident: 'Maria Clara Santos',
+        barangay: 'San Vicente',
+        service: 'Business Permit Renewal',
+        dateTime: 'Sep 24, 2026 · 10:42 AM',
+        method: 'GCash',
+        refDetail: 'GCash Ref #901847261 · Verified by Treasury',
+        amount: 4500.00,
+        status: 'Paid'
+      },
+      {
+        reference: 'PAY-2026-09183',
+        resident: 'Juan Miguel Reyes',
+        barangay: 'Baras',
+        service: 'Building Permit',
+        dateTime: 'Sep 24, 2026 · 9:18 AM',
+        method: 'Maya',
+        refDetail: 'Maya Ref #552910482 · Awaiting clearing confirmation',
+        amount: 8750.00,
+        status: 'Pending'
+      },
+      {
+        reference: 'PAY-2026-09182',
+        resident: 'Elena Bautista',
+        barangay: 'Santa Cruz',
+        service: 'Certificate of Residency',
+        dateTime: 'Sep 23, 2026 · 4:07 PM',
+        method: 'GCash',
+        refDetail: 'GCash Ref #883712049 · Verified',
+        amount: 150.00,
+        status: 'Paid'
+      },
+      {
+        reference: 'PAY-2026-09181',
+        resident: 'Roberto Mendoza',
+        barangay: 'Dinaga',
+        service: 'Tricycle Franchise',
+        dateTime: 'Sep 23, 2026 · 2:35 PM',
+        method: 'Landbank',
+        refDetail: 'Landbank Link.Biz Ref #LB-2026-7712',
+        amount: 2300.00,
+        status: 'Paid'
+      },
+      {
+        reference: 'PAY-2026-09180',
+        resident: 'Angela Villanueva',
+        barangay: 'Haring',
+        service: 'Barangay Clearance',
+        dateTime: 'Sep 23, 2026 · 11:54 AM',
+        method: 'Maya',
+        refDetail: 'Maya transaction timed out / Reference invalid',
+        amount: 200.00,
+        status: 'Failed'
+      },
+      {
+        reference: 'PAY-2026-09179',
+        resident: 'Carlos Navarro',
+        barangay: 'Poro',
+        service: 'Waste Collection Request',
+        dateTime: 'Sep 22, 2026 · 3:20 PM',
+        method: 'GCash',
+        refDetail: 'GCash Ref #774190233 · Verified',
+        amount: 350.00,
+        status: 'Paid'
+      }
+    ];
+
+    function formatPeso(val) {
+      const num = Number(val) || 0;
+      return '₱' + num.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function syncDocumentPayments() {
+      let payments = [];
+      try {
+        payments = JSON.parse(localStorage.getItem(PAYMENTS_STORAGE_KEY));
+      } catch (e) {}
+
+      if (!Array.isArray(payments) || payments.length === 0) {
+        payments = [...DEFAULT_PAYMENTS];
+      }
+
+      // Pull any newly submitted requests from request-document.html / dashboard.html
+      let sharedDocs = [];
+      try {
+        sharedDocs = JSON.parse(localStorage.getItem(DOCS_STORAGE_KEY)) || [];
+      } catch (e) {}
+
+      sharedDocs.forEach(doc => {
+        if (!doc.reference) return;
+        const alreadyExists = payments.some(p => p.linkedDocRef === doc.reference || p.reference === doc.reference);
+        if (!alreadyExists) {
+          const rawFee = String(doc.fee || '50').replace(/[^0-9.]/g, '');
+          const numericAmount = parseFloat(rawFee);
+          const amount = isNaN(numericAmount) ? 50.00 : numericAmount;
+          const payText = doc.paymentInfo || '';
+          const isPaid = payText.toLowerCase().includes('(paid)') || amount === 0;
+          const method = payText.toLowerCase().includes('cash') ? 'Cash' : 'GCash';
+
+          payments.unshift({
+            reference: 'PAY-' + doc.reference.replace(/^DOC-/, ''),
+            linkedDocRef: doc.reference,
+            resident: doc.residentName || 'Resident',
+            barangay: doc.barangay || 'Canaman',
+            service: doc.documentType || 'Document Request',
+            dateTime: doc.filed || 'Just now',
+            method: method,
+            refDetail: payText || 'Submitted via Resident e-Request Portal',
+            amount: amount,
+            status: isPaid ? 'Paid' : 'Pending'
+          });
+        }
+      });
+
+      localStorage.setItem(PAYMENTS_STORAGE_KEY, JSON.stringify(payments));
+      return payments;
+    }
+
+    function resetAndRenderPayments() {
+      currentPage = 1;
+      renderPaymentsPage();
+    }
+
+    function renderPaymentsPage() {
+      const allPayments = syncDocumentPayments();
+      const search = (document.getElementById('paymentSearchInput').value || '').toLowerCase();
+      const statusFilter = document.getElementById('paymentStatusFilter').value;
+      const methodFilter = document.getElementById('paymentMethodFilter').value;
+
+      // Update KPI Cards
+      const paidList = allPayments.filter(p => p.status === 'Paid');
+      const pendingList = allPayments.filter(p => p.status === 'Pending');
+      const totalCollected = paidList.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+      const totalPendingAmt = pendingList.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+      const paidPct = allPayments.length ? Math.round((paidList.length / allPayments.length) * 100) : 0;
+
+      document.getElementById('paidCountVal').textContent = paidList.length;
+      document.getElementById('paidPercentNote').textContent = `${paidPct}% settled`;
+      document.getElementById('pendingCountVal').textContent = pendingList.length;
+      document.getElementById('totalCollectedVal').textContent = formatPeso(totalCollected);
+      document.getElementById('pendingAmountVal').textContent = formatPeso(totalPendingAmt);
+      document.getElementById('totalTxCountNote').textContent = `${allPayments.length} total entries`;
+      document.getElementById('tableCountSubtitle').textContent = `${allPayments.length} recorded transactions in municipal ledger`;
+
+      // Filter
+      const filtered = allPayments.filter(p => {
+        const matchSearch =
+          (p.reference || '').toLowerCase().includes(search) ||
+          (p.resident || '').toLowerCase().includes(search) ||
+          (p.service || '').toLowerCase().includes(search) ||
+          (p.method || '').toLowerCase().includes(search);
+        const matchStatus = statusFilter === 'ALL' || p.status === statusFilter;
+        const matchMethod = methodFilter === 'ALL' || (p.method || '').toLowerCase() === methodFilter.toLowerCase();
+        return matchSearch && matchStatus && matchMethod;
+      });
+
+      // Pagination
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      if (!selectedPaymentRef && pageItems.length > 0) {
+        selectedPaymentRef = pageItems[0].reference;
+      }
+
+      const tbody = document.getElementById('paymentsTableBody');
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:#64748b;">No payment transactions match your filters.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageItems.map(p => {
+          const isSelected = selectedPaymentRef === p.reference ? 'active-row' : '';
+          const badgeClass = p.status === 'Paid' ? 'status-paid' : p.status === 'Pending' ? 'status-pending' : 'status-failed';
+          return `
+            <tr class="${isSelected}" onclick="selectPaymentRow('${p.reference}')">
+              <td class="ref-code">${p.reference}</td>
+              <td class="res-name-bold">${p.resident}</td>
+              <td>${p.service}</td>
+              <td class="muted-cell">${p.dateTime}</td>
+              <td><span class="method-tag">${p.method}</span></td>
+              <td class="amount-cell">${formatPeso(p.amount)}</td>
+              <td><span class="status-badge ${badgeClass}">${p.status}</span></td>
+              <td>
+                <div class="row-actions-group">
+                  ${p.status !== 'Paid'
+                    ? `<button type="button" class="btn-act btn-act-verify" onclick="event.stopPropagation(); updatePaymentStatus('${p.reference}', 'Paid')">Verify</button>`
+                    : `<button type="button" class="btn-act btn-act-edit" onclick="event.stopPropagation(); selectPaymentRow('${p.reference}')">Receipt</button>`}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Pagination Footer Text & Controls
+      const showStart = totalItems === 0 ? 0 : startIdx + 1;
+      const showEnd = Math.min(startIdx + ITEMS_PER_PAGE, totalItems);
+      document.getElementById('paymentsPaginationInfo').textContent = `Showing ${showStart}–${showEnd} of ${totalItems} payments`;
+
+      renderPaginationControls(totalPages);
+      updateBottomPaymentPanel(selectedPaymentRef);
+    }
+
+    function renderPaginationControls(totalPages) {
+      const container = document.getElementById('paginationControls');
+      let html = `<button type="button" class="page-nav-btn" ${currentPage <= 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">Previous</button>`;
+
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button type="button" class="page-num ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+      }
+
+      html += `<button type="button" class="page-nav-btn" ${currentPage >= totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">Next</button>`;
+      container.innerHTML = html;
+    }
+
+    function changePage(page) {
+      currentPage = page;
+      renderPaymentsPage();
+    }
+
+    function selectPaymentRow(ref) {
+      selectedPaymentRef = ref;
+      renderPaymentsPage();
+    }
+
+    function updateBottomPaymentPanel(ref) {
+      const list = syncDocumentPayments();
+      const item = list.find(p => p.reference === ref) || list[0];
+      if (!item) return;
+
+      selectedPaymentRef = item.reference;
+      document.getElementById('panelTopStatus').textContent = item.status;
+      document.getElementById('panelTopMethod').textContent = item.method;
+      document.getElementById('panelPayRef').textContent = item.linkedDocRef
+        ? `${item.reference} (Linked: ${item.linkedDocRef})`
+        : item.reference;
+      document.getElementById('panelPayResident').textContent = `${item.resident} · Brgy. ${(item.barangay || 'Canaman').replace(/^Brgy\.\s*/i, '')}`;
+      document.getElementById('panelPayService').textContent = `${item.service} · ${item.dateTime}`;
+      document.getElementById('panelPayMethodNote').textContent = `${item.method} · ${item.refDetail || 'Standard municipal fee'}`;
+      document.getElementById('panelStatusSummary').textContent = `Amount: ${formatPeso(item.amount)} · Current Status: ${item.status}`;
+
+      document.getElementById('btnMarkPaid').onclick = () => updatePaymentStatus(item.reference, 'Paid');
+      document.getElementById('btnMarkPending').onclick = () => updatePaymentStatus(item.reference, 'Pending');
+      document.getElementById('btnMarkFailed').onclick = () => updatePaymentStatus(item.reference, 'Failed');
+    }
+
+    function updatePaymentStatus(ref, newStatus) {
+      const list = syncDocumentPayments();
+      const target = list.find(p => p.reference === ref);
+      if (!target) return;
+
+      target.status = newStatus;
+      if (newStatus === 'Paid') {
+        target.refDetail = `${target.method} · Verified & Receipt Issued (${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})`;
+      }
+      localStorage.setItem(PAYMENTS_STORAGE_KEY, JSON.stringify(list));
+
+      // Also sync status to linked Document Request if present
+      if (target.linkedDocRef) {
+        const docs = JSON.parse(localStorage.getItem(DOCS_STORAGE_KEY) || '[]');
+        const linkedDoc = docs.find(d => d.reference === target.linkedDocRef);
+        if (linkedDoc) {
+          linkedDoc.paymentInfo = `${target.method} (${newStatus})`;
+          if (newStatus === 'Paid' && linkedDoc.pickupStatus === 'Pay online first') {
+            linkedDoc.pickupStatus = 'Ready for processing';
+          }
+          localStorage.setItem(DOCS_STORAGE_KEY, JSON.stringify(docs));
+        }
+      }
+
+      // If marked Paid, clear matching resident's unpaid fee balance in directory
+      if (newStatus === 'Paid') {
+        const residents = JSON.parse(localStorage.getItem(RESIDENTS_STORAGE_KEY) || '[]');
+        const resMatch = residents.find(r => (r.name || '').toLowerCase() === (target.resident || '').toLowerCase());
+        if (resMatch && Number(resMatch.feeBalance) > 0) {
+          resMatch.feeBalance = 0;
+          localStorage.setItem(RESIDENTS_STORAGE_KEY, JSON.stringify(residents));
+        }
+      }
+
+      renderPaymentsPage();
+    }
+
+    // Walk-In Modal Controls
+    function openWalkInPaymentModal() {
+      document.getElementById('walkInPaymentForm').reset();
+      autoFillServiceFee();
+      document.getElementById('walkInPaymentModal').classList.add('show');
+    }
+
+    function closeWalkInPaymentModal() {
+      document.getElementById('walkInPaymentModal').classList.remove('show');
+    }
+
+    function autoFillServiceFee() {
+      const select = document.getElementById('payServiceSelect');
+      const selectedOpt = select.options[select.selectedIndex];
+      const fee = parseFloat(selectedOpt.getAttribute('data-fee')) || 50;
+      document.getElementById('payAmountInput').value = fee.toFixed(2);
+    }
+
+    document.getElementById('walkInPaymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const list = syncDocumentPayments();
+      const now = new Date();
+      const refNum = 'PAY-2026-' + Math.floor(10000 + Math.random() * 89999);
+      const method = document.getElementById('payMethodSelect').value;
+      const customNote = document.getElementById('payRefNotes').value.trim();
+
+      const newEntry = {
+        reference: refNum,
+        resident: document.getElementById('payResidentName').value.trim(),
+        barangay: 'Canaman',
+        service: document.getElementById('payServiceSelect').value,
+        dateTime: `${now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · ${now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`,
+        method: method,
+        refDetail: customNote ? `${method} · ${customNote}` : `${method} · Recorded by Municipal Cashier`,
+        amount: parseFloat(document.getElementById('payAmountInput').value) || 0,
+        status: document.getElementById('payStatusSelect').value
+      };
+
+      list.unshift(newEntry);
+      localStorage.setItem(PAYMENTS_STORAGE_KEY, JSON.stringify(list));
+      selectedPaymentRef = refNum;
+      currentPage = 1;
+      closeWalkInPaymentModal();
+      renderPaymentsPage();
+    });
+
+    function exportPaymentsCSV() {
+      const list = syncDocumentPayments();
+      const rows = [['Reference', 'Resident', 'Service', 'Date & Time', 'Method', 'Amount', 'Status']];
+      list.forEach(p => {
+        rows.push([
+          p.reference,
+          `"${p.resident}"`,
+          `"${p.service}"`,
+          `"${p.dateTime}"`,
+          p.method,
+          (Number(p.amount) || 0).toFixed(2),
+          p.status
+        ]);
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'canaman_payments_report.csv';
+      link.click();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderPaymentsPage);
+  </script>
+</body>
+</html>

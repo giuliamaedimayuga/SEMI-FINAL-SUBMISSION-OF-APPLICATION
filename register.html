@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Request Portal - Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+  <div class="split-container">
+    <section class="left-panel">
+      <div class="left-inner">
+        <div class="image-card">
+          <img src="loginpicture.png" alt="Municipal Government of Canaman" />
+          <div class="municipality-badge">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>Municipal of Canaman</span>
+          </div>
+        </div>
+
+        <h1 class="portal-title">E-Request Portal</h1>
+        <p class="portal-subtitle">
+          Create a resident account to request municipal documents and track your requests online.
+        </p>
+
+        <p class="popular-label">Popular Services</p>
+        <div class="service-pills">
+          <span class="service-pill">Barangay Clearance</span>
+          <span class="service-pill">Business Permit</span>
+          <span class="service-pill">Birth Certificate</span>
+          <span class="service-pill">Health Certificate</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <div class="form-wrapper">
+        <a href="index.html" class="back-link">&larr; Back to Sign in</a>
+        <h2 class="form-heading">Create Account</h2>
+        <p class="form-subtext">
+          Fields marked * are required. Middle name and suffix may be left blank.
+        </p>
+
+        <div id="alertBox" class="alert-box"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName" class="form-label">First name *</label>
+              <input type="text" id="firstName" class="form-control" placeholder="Enter first name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName" class="form-label">Last name *</label>
+              <input type="text" id="lastName" class="form-control" placeholder="Enter last name" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="middleName" class="form-label">Middle name (optional)</label>
+              <input type="text" id="middleName" class="form-control" placeholder="Enter middle name" />
+            </div>
+
+            <div class="form-group">
+              <label for="suffix" class="form-label">Suffix (optional)</label>
+              <input type="text" id="suffix" class="form-control" placeholder="Jr, Sr, II, etc." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gender" class="form-label">Gender</label>
+              <select id="gender" class="form-control">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="age" class="form-label">Age</label>
+              <input type="number" id="age" class="form-control" placeholder="Enter age" min="1" max="120" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="barangay" class="form-label">Baranggay</label>
+            <select id="barangay" class="form-control">
+              <option value="">Select barangay</option>
+              <option value="Baras">Baras</option>
+              <option value="Del Rosario">Del Rosario</option>
+              <option value="Dinaga">Dinaga</option>
+              <option value="Fundado">Fundado</option>
+              <option value="Haring">Haring</option>
+              <option value="Iquin">Iquin</option>
+              <option value="Linaga">Linaga</option>
+              <option value="Mangayawan">Mangayawan</option>
+              <option value="Palo">Palo</option>
+              <option value="Pangpang">Pangpang</option>
+              <option value="Poro">Poro</option>
+              <option value="San Agustin">San Agustin</option>
+              <option value="San Francisco">San Francisco</option>
+              <option value="San Jose East">San Jose East</option>
+              <option value="San Jose West">San Jose West</option>
+              <option value="San Juan">San Juan</option>
+              <option value="San Nicolas">San Nicolas</option>
+              <option value="San Roque">San Roque</option>
+              <option value="San Vicente">San Vicente</option>
+              <option value="Santa Cruz">Santa Cruz</option>
+              <option value="Santa Teresita">Santa Teresita</option>
+              <option value="Sua">Sua</option>
+              <option value="Talidtid">Talidtid</option>
+              <option value="Tibgao">Tibgao</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="username" class="form-label">Email or Username *</label>
+              <input type="text" id="username" class="form-control" placeholder="Enter email or username" required />
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password *</label>
+              <input type="password" id="password" class="form-control" placeholder="Create password" required />
+            </div>
+          </div>
+
+          <div class="helper-block">
+            <p class="helper-title">Flexible Name Formats</p>
+            <p class="helper-text">
+              Spaces, hyphens, apostrophes and accents are welcome. Enter your name as you use it.
+            </p>
+          </div>
+
+          <button type="submit" class="btn-primary">Register Account</button>
+        </form>
+
+        <p class="signin-prompt">
+          Already have an account? <a href="index.html">Sign in</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const RESIDENTS_STORAGE_KEY = 'erequest_directory_residents_v4';
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const middleName = document.getElementById('middleName').value.trim();
+      const suffix = document.getElementById('suffix').value.trim();
+      const gender = document.getElementById('gender').value;
+      const age = document.getElementById('age').value.trim();
+      const barangay = document.getElementById('barangay').value || 'Baras';
+      const username = document.getElementById('username').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const alertBox = document.getElementById('alertBox');
+
+      alertBox.style.display = 'none';
+      alertBox.className = 'alert-box';
+
+      if (!firstName || !lastName || !username || !password) {
+        alertBox.textContent = 'Please fill in all required fields (*), including your Email/Username and Password.';
+        alertBox.classList.add('alert-error');
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      if (password.length < 4) {
+        alertBox.textContent = 'Password must be at least 4 characters long.';
+        alertBox.classList.add('alert-error');
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('erequest_users')) || [];
+      const existingUser = users.find(u => u.email.toLowerCase() === username);
+
+      if (existingUser) {
+        alertBox.textContent = 'That email or username is already taken. Please choose another one.';
+        alertBox.classList.add('alert-error');
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      const fullName = [firstName, middleName, lastName, suffix].filter(Boolean).join(' ');
+      const residentId = 'RES-' + String(Date.now()).slice(-5);
+      const todayFormatted = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      const newResident = {
+        id: residentId,
+        firstName: firstName,
+        middleName: middleName,
+        lastName: lastName,
+        suffix: suffix,
+        fullName: fullName,
+        gender: gender || 'Not specified',
+        age: age || 'N/A',
+        barangay: barangay,
+        email: username,
+        password: password,
+        role: 'resident',
+        dateRegistered: todayFormatted
+      };
+
+      users.push(newResident);
+      localStorage.setItem('erequest_users', JSON.stringify(users));
+      localStorage.setItem('erequest_newly_registered', JSON.stringify(newResident));
+      localStorage.setItem('erequest_current_user', JSON.stringify(newResident));
+
+      const directoryList = JSON.parse(localStorage.getItem(RESIDENTS_STORAGE_KEY)) || [];
+      const initials = ((firstName[0] || 'R') + (lastName[0] || 'C')).toUpperCase();
+      directoryList.unshift({
+        id: residentId,
+        initials: initials,
+        firstName: firstName,
+        lastName: lastName,
+        name: fullName,
+        status: 'Pending ID',
+        zone: 'Portal Registration',
+        housingType: 'Not Renting',
+        household: 'Portal Registration · Canaman',
+        barangay: barangay,
+        email: username.includes('@') ? username : `${username}@canaman.ph`,
+        phone: '0917-000-0000',
+        registeredDate: todayFormatted,
+        validUntil: 'Nov 18, 2028',
+        expiringSoon: false,
+        feeBalance: 0,
+        isNew: true
+      });
+      localStorage.setItem(RESIDENTS_STORAGE_KEY, JSON.stringify(directoryList));
+
+      window.location.href = 'register-success.html';
+    });
+  </script>
+</body>
+</html>

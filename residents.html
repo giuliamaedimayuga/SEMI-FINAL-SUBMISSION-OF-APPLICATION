@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal of Canaman - Residents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/residents.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div>
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="brand-seal">
+          <img src="canaman logo.png" alt="Municipal of Canaman Logo">
+        </div>
+        <div>
+          <p class="brand-title">Municipal of Canaman</p>
+          <p class="brand-sub">Operations portal</p>
+        </div>
+      </a>
+
+      <p class="workspace-label">Workspace</p>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Home</span>
+          </span>
+        </a>
+
+        <a href="announcements.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Events &amp; Announcement</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Requests</span>
+          </span>
+        </a>
+
+        <a href="officials.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Officials</span>
+          </span>
+        </a>
+
+        <a href="residents.html" class="nav-item active" onclick="showDirectoryView(event)">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Residents</span>
+          </span>
+          <span class="active-dot"></span>
+        </a>
+
+        <a href="payments.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payments</span>
+          </span>
+        </a>
+
+        <a href="reports.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reports</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Received Documents</span>
+          </span>
+        </a>
+
+        <a href="profile.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <!-- =========================================================
+         VIEW 1: RESIDENT DIRECTORY TABLE + BOTTOM VERIFICATION PANEL
+         ========================================================= -->
+    <div id="directoryListView">
+      <div class="header-row">
+        <div>
+          <p class="breadcrumb-kicker">Portfolio / Municipal Residents</p>
+          <h1 class="page-title">Residents &amp; directory</h1>
+          <p class="page-sub">Verify household records, ID validity, and registered accounts across 24 barangays in Canaman.</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-outline" onclick="exportResidentsCSV()">Export CSV</button>
+          <button type="button" class="btn-primary" onclick="openProfileFormView(null)">+ Add resident</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <p class="stat-label">Total residents</p>
+          <div class="stat-bottom">
+            <span class="stat-val" id="totalResidentsCount">5</span>
+            <span class="stat-note" id="newResidentsNote">+0 newly registered</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Active / Verified</p>
+          <div class="stat-bottom">
+            <span class="stat-val" id="activeResidentsCount">3</span>
+            <span class="stat-note" id="activePercentNote">60% of directory</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Pending ID / Renewal</p>
+          <div class="stat-bottom">
+            <span class="stat-val" id="pendingResidentsCount">2</span>
+            <span class="stat-note">needs review</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Unpaid fee balance</p>
+          <div class="stat-bottom">
+            <span class="stat-val" id="totalFeeBalanceVal">&#8369;50.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header-bar">
+          <div>
+            <h2 class="table-title">Resident directory queue</h2>
+            <p class="table-sub" id="tableCountSubtitle">5 registered residents in directory</p>
+          </div>
+
+          <div class="filter-controls">
+            <input type="text" id="residentSearchInput" class="search-input" placeholder="Search resident or ID..." oninput="renderResidentsTable()" />
+            <select id="residentStatusFilter" class="filter-select" onchange="renderResidentsTable()">
+              <option value="ALL">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Pending ID">Pending ID</option>
+              <option value="Renewal due">Renewal due</option>
+            </select>
+            <select id="residentBarangayFilter" class="filter-select" onchange="renderResidentsTable()">
+              <option value="ALL">Barangay</option>
+              <option value="Baras">Baras</option>
+              <option value="Del Rosario">Del Rosario</option>
+              <option value="Dinaga">Dinaga</option>
+              <option value="Fundado">Fundado</option>
+              <option value="Haring">Haring</option>
+              <option value="Iquin">Iquin</option>
+              <option value="Linaga">Linaga</option>
+              <option value="Mangayawan">Mangayawan</option>
+              <option value="Palo">Palo</option>
+              <option value="Pangpang">Pangpang</option>
+              <option value="Poro">Poro</option>
+              <option value="San Agustin">San Agustin</option>
+              <option value="San Francisco">San Francisco</option>
+              <option value="San Jose East">San Jose East</option>
+              <option value="San Jose West">San Jose West</option>
+              <option value="San Juan">San Juan</option>
+              <option value="San Nicolas">San Nicolas</option>
+              <option value="San Roque">San Roque</option>
+              <option value="San Vicente">San Vicente</option>
+              <option value="Santa Cruz">Santa Cruz</option>
+              <option value="Santa Teresita">Santa Teresita</option>
+              <option value="Sua">Sua</option>
+              <option value="Talidtid">Talidtid</option>
+              <option value="Tibgao">Tibgao</option>
+            </select>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Resident ID</th>
+              <th>Resident</th>
+              <th>Barangay</th>
+              <th>Occupancy / Household</th>
+              <th>Fee Balance</th>
+              <th>Status</th>
+              <th>Validity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="residentsTableBody"></tbody>
+        </table>
+
+        <div class="table-footer-bar">
+          <span id="showingEntriesText">Showing 1–5 of 5 entries</span>
+          <button type="button" class="btn-primary" style="padding:0.42rem 0.9rem; font-size:0.74rem;" onclick="renderResidentsTable()">Refresh</button>
+        </div>
+      </div>
+
+      <div class="bottom-panel-header">
+        <div>
+          <h2 class="panel-title">Admin Resident Verification &amp; Management Panel</h2>
+          <p class="panel-sub">Click any row above to view details, approve status, or clear fee balance.</p>
+        </div>
+        <div class="panel-status-tags">
+          <span id="panelTopStatus">Active</span>
+          <span id="panelTopBarangay">Brgy. Baras</span>
+        </div>
+      </div>
+
+      <div class="verification-card">
+        <div>
+          <div class="detail-block">
+            <p class="detail-kicker">Resident ID</p>
+            <p class="detail-value-lg" id="panelResId">RES-10482</p>
+          </div>
+          <div class="detail-block">
+            <p class="detail-kicker">Resident Name &amp; Contact</p>
+            <p class="detail-value" id="panelResName">Juan Dela Cruz</p>
+            <p class="detail-sub" id="panelResContact">juan.delacruz@canaman.ph · 0917-412-8890</p>
+          </div>
+          <div class="detail-block">
+            <p class="detail-kicker">Barangay &amp; Occupancy</p>
+            <p class="detail-value" id="panelResAddress">Brgy. Baras · Zone 2, Purok 4 · Not Renting</p>
+          </div>
+        </div>
+
+        <div class="action-box">
+          <div>
+            <p class="detail-value" style="margin-bottom:0.2rem;">Manage Resident Record &amp; Verification</p>
+            <p class="detail-sub" id="panelStatusNote">Current status: Active · Validity: Valid: Feb 28, 2027 · Fee Balance: &#8369;0.00</p>
+          </div>
+
+          <div class="action-buttons-row">
+            <button type="button" class="btn-primary" id="btnVerifyActive">Approve / Set Active</button>
+            <button type="button" class="btn-outline" id="btnClearFee">Clear Fee Balance</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: NEW / EDIT RESIDENT PROFILE FORM
+         ========================================================= -->
+    <div id="profileFormView" class="profile-form-view">
+      <form id="residentProfileForm" oninput="updateFormProgress()">
+        <input type="hidden" id="editingResidentId" value="" />
+
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <div class="header-left-group">
+              <div class="profile-badge-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="8.5" cy="7" r="4"/>
+                  <line x1="20" y1="8" x2="20" y2="14"/>
+                  <line x1="23" y1="11" x2="17" y2="11"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="profile-card-title" id="formCardHeading">New resident profile</h2>
+                <p class="profile-card-sub" id="formCardSub">Fields marked with an asterisk are required &middot; 25% complete</p>
+              </div>
+            </div>
+
+            <div class="setup-progress">
+              <span>Profile setup</span>
+              <div class="progress-track">
+                <div class="progress-fill" id="setupProgressBar" style="width: 25%;"></div>
+              </div>
+              <span id="setupProgressText">25% &middot; Step 1 of 4</span>
+            </div>
+          </div>
+
+          <div class="profile-two-col">
+            <!-- LEFT COLUMN -->
+            <div class="profile-col-left">
+              <div class="section-head">
+                <div class="sec-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="sec-title">Personal details</h3>
+                  <p class="sec-sub">Basic information used across the resident record.</p>
+                </div>
+              </div>
+
+              <div class="step-banner">
+                <span class="step-pill">Step 1</span>
+                <span>Start with legal name, photo, and contact details.</span>
+              </div>
+
+              <div class="personal-grid">
+                <label class="photo-upload-box" for="residentPhotoInput">
+                  <img id="photoPreviewImg" alt="Resident Photo" />
+                  <div class="upload-circle">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                  </div>
+                  <p class="upload-title">Upload photo</p>
+                  <p class="upload-hint">JPG or PNG &middot; 5 MB max</p>
+                  <input type="file" id="residentPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+                </label>
+
+                <div>
+                  <div class="fields-2col">
+                    <div class="f-group">
+                      <label class="f-label" for="profFirstName">First name *</label>
+                      <input type="text" id="profFirstName" class="f-control" placeholder="Enter first name" required />
+                    </div>
+                    <div class="f-group">
+                      <label class="f-label" for="profLastName">Last name *</label>
+                      <input type="text" id="profLastName" class="f-control" placeholder="Enter last name" required />
+                    </div>
+                  </div>
+
+                  <div class="fields-2col">
+                    <div class="f-group" style="margin-bottom:0;">
+                      <label class="f-label" for="profPreferredName">Preferred name</label>
+                      <input type="text" id="profPreferredName" class="f-control" placeholder="Optional" />
+                    </div>
+                    <div class="f-group" style="margin-bottom:0;">
+                      <label class="f-label" for="profDob">Date of birth</label>
+                      <input type="date" id="profDob" class="f-control" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="section-divider" />
+
+              <div class="section-head">
+                <div class="sec-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <line x1="7" y1="8" x2="17" y2="8"/>
+                    <line x1="7" y1="12" x2="17" y2="12"/>
+                    <line x1="7" y1="16" x2="13" y2="16"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="sec-title">Contact information</h3>
+                  <p class="sec-sub">Primary contact details and an emergency contact.</p>
+                </div>
+              </div>
+
+              <div class="step-banner">
+                <span class="step-pill">Step 2</span>
+                <span>Add email, mobile, and emergency contact details.</span>
+              </div>
+
+              <div class="fields-2col">
+                <div class="f-group">
+                  <label class="f-label" for="profEmail">Email address *</label>
+                  <div class="f-input-wrap">
+                    <span class="f-icon">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <input type="email" id="profEmail" class="f-control with-icon" placeholder="resident@email.com" required />
+                  </div>
+                </div>
+
+                <div class="f-group">
+                  <label class="f-label" for="profPhone">Mobile phone *</label>
+                  <div class="f-input-wrap">
+                    <span class="f-icon">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </span>
+                    <input type="text" id="profPhone" class="f-control with-icon" placeholder="0917-000-0000" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="fields-2col">
+                <div class="f-group">
+                  <label class="f-label" for="profEmergName">Emergency contact</label>
+                  <input type="text" id="profEmergName" class="f-control" placeholder="Full name" />
+                </div>
+
+                <div class="f-group">
+                  <label class="f-label" for="profEmergPhone">Emergency phone</label>
+                  <div class="f-input-wrap">
+                    <span class="f-icon">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </span>
+                    <input type="text" id="profEmergPhone" class="f-control with-icon" placeholder="0917-000-0000" />
+                  </div>
+                </div>
+              </div>
+
+              <label class="invite-card">
+                <input type="checkbox" id="profSendInvite" checked />
+                <div>
+                  <p class="invite-title">Send resident portal invitation</p>
+                  <p class="invite-sub">An invite will be emailed after the resident is added.</p>
+                </div>
+              </label>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="profile-col-right">
+              <div class="section-head">
+                <div class="sec-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="sec-title">Barangay &amp; household assignment</h3>
+                  <p class="sec-sub">Connect this resident to their barangay and household zone.</p>
+                </div>
+              </div>
+
+              <div class="step-banner">
+                <span class="step-pill">Step 3</span>
+                <span>Choose barangay, zone/purok, resident type, and move-in date.</span>
+              </div>
+
+              <div class="fields-2col">
+                <div class="f-group">
+                  <label class="f-label" for="profBarangay">Barangay *</label>
+                  <select id="profBarangay" class="f-control" required>
+                    <option value="Baras">Brgy. Baras</option>
+                    <option value="Del Rosario">Brgy. Del Rosario</option>
+                    <option value="Dinaga">Brgy. Dinaga</option>
+                    <option value="Fundado">Brgy. Fundado</option>
+                    <option value="Haring">Brgy. Haring</option>
+                    <option value="Iquin">Brgy. Iquin</option>
+                    <option value="Linaga">Brgy. Linaga</option>
+                    <option value="Mangayawan">Brgy. Mangayawan</option>
+                    <option value="Palo">Brgy. Palo</option>
+                    <option value="Pangpang">Brgy. Pangpang</option>
+                    <option value="Poro">Brgy. Poro</option>
+                    <option value="San Agustin">Brgy. San Agustin</option>
+                    <option value="San Francisco">Brgy. San Francisco</option>
+                    <option value="San Jose East">Brgy. San Jose East</option>
+                    <option value="San Jose West">Brgy. San Jose West</option>
+                    <option value="San Juan">Brgy. San Juan</option>
+                    <option value="San Nicolas">Brgy. San Nicolas</option>
+                    <option value="San Roque">Brgy. San Roque</option>
+                    <option value="San Vicente">Brgy. San Vicente</option>
+                    <option value="Santa Cruz">Brgy. Santa Cruz</option>
+                    <option value="Santa Teresita">Brgy. Santa Teresita</option>
+                    <option value="Sua">Brgy. Sua</option>
+                    <option value="Talidtid">Brgy. Talidtid</option>
+                    <option value="Tibgao">Brgy. Tibgao</option>
+                  </select>
+                </div>
+
+                <div class="f-group">
+                  <label class="f-label" for="profZone">Zone / Purok *</label>
+                  <input type="text" id="profZone" class="f-control" placeholder="e.g. Zone 2, Purok 4" required />
+                </div>
+              </div>
+
+              <div class="fields-2col">
+                <div class="f-group" style="margin-bottom:0;">
+                  <label class="f-label" for="profResidentType">Occupancy / Resident type</label>
+                  <select id="profResidentType" class="f-control">
+                    <option value="Not Renting">Primary resident (Not Renting)</option>
+                    <option value="Renting">Renting / Tenant</option>
+                    <option value="Co-resident / Relative">Co-resident / Relative</option>
+                  </select>
+                </div>
+
+                <div class="f-group" style="margin-bottom:0;">
+                  <label class="f-label" for="profMoveIn">Move-in / Registration date *</label>
+                  <input type="date" id="profMoveIn" class="f-control" />
+                </div>
+              </div>
+
+              <hr class="section-divider" />
+
+              <div class="section-head">
+                <div class="sec-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="sec-title">ID validity &amp; verification details</h3>
+                  <p class="sec-sub">Set verification status, ID issue date, and validity period.</p>
+                </div>
+              </div>
+
+              <div class="step-banner">
+                <span class="step-pill">Step 4</span>
+                <span>Confirm verification status and resident ID expiration.</span>
+              </div>
+
+              <div class="fields-2col">
+                <div class="f-group">
+                  <label class="f-label" for="profStatus">Verification status *</label>
+                  <select id="profStatus" class="f-control">
+                    <option value="Active">Active (Verified)</option>
+                    <option value="Pending ID">Pending ID</option>
+                    <option value="Renewal due">Renewal due</option>
+                  </select>
+                </div>
+
+                <div class="f-group">
+                  <label class="f-label" for="profValidity">ID validity date *</label>
+                  <input type="text" id="profValidity" class="f-control" value="Valid: Dec 31, 2027" required />
+                </div>
+              </div>
+
+              <hr class="section-divider" />
+
+              <div class="section-head">
+                <div class="sec-icon">
+                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/>
+                    <line x1="2" y1="10" x2="22" y2="10"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="sec-title">Starting balance</h3>
+                  <p class="sec-sub">Record any unpaid barangay clearance or certificate fee.</p>
+                </div>
+              </div>
+
+              <div class="fields-2col">
+                <div class="f-group" style="margin-bottom:0;">
+                  <label class="f-label" for="profOpeningBalance">Opening fee balance (&#8369;)</label>
+                  <input type="number" step="0.01" min="0" id="profOpeningBalance" class="f-control" value="0.00" />
+                </div>
+
+                <div class="f-group" style="margin-bottom:0;">
+                  <label class="f-label" for="profDueDate">Balance due date</label>
+                  <input type="date" id="profDueDate" class="f-control" />
+                </div>
+              </div>
+
+              <div class="info-note-bar">
+                <span>&#9432;</span>
+                <span>Leave at &#8369;0.00 if the resident has no prior unpaid certificate charges.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card-footer">
+            <div class="draft-indicator">
+              <span class="draft-dot" id="draftDot"></span>
+              <span id="draftStatusText">Draft not saved</span>
+            </div>
+
+            <div class="footer-btns">
+              <button type="button" class="btn-outline" onclick="showDirectoryView()">Cancel</button>
+              <button type="button" class="btn-primary" onclick="saveResidentDraft()">Save draft</button>
+              <button type="submit" class="btn-primary" id="submitProfileBtn">+ Add resident</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-back-row">
+          <div>
+            <p class="breadcrumb-kicker" id="bottomFormKicker">PORTFOLIO / RESIDENT DIRECTORY &gt; ADD RESIDENT</p>
+            <h2 class="page-title" id="bottomFormHeading">Add resident</h2>
+            <p class="page-sub">Create or update a resident profile, assign a barangay household, and capture verification details.</p>
+          </div>
+          <button type="button" class="btn-primary" onclick="showDirectoryView()">&larr; Back to residents</button>
+        </div>
+      </form>
+    </div>
+
+  </main>
+
+  <script>
+    const RESIDENTS_STORAGE_KEY = 'erequest_directory_residents_v4';
+    const DRAFT_STORAGE_KEY = 'erequest_resident_draft_v1';
+    let selectedResidentId = null;
+
+    const DEFAULT_RESIDENTS = [
+      {
+        id: 'RES-10482',
+        firstName: 'Juan',
+        lastName: 'Dela Cruz',
+        name: 'Juan Dela Cruz',
+        barangay: 'Baras',
+        zone: 'Zone 2, Purok 4',
+        residentType: 'Not Renting',
+        household: 'Zone 2, Purok 4 · Not Renting',
+        feeBalance: 0,
+        status: 'Active',
+        validUntil: 'Valid: Feb 28, 2027',
+        email: 'juan.delacruz@canaman.ph',
+        phone: '0917-412-8890',
+        isNew: false
+      },
+      {
+        id: 'RES-10471',
+        firstName: 'Maria Clara',
+        lastName: 'Santos',
+        name: 'Maria Clara Santos',
+        barangay: 'San Vicente',
+        zone: 'Zone 1, Centro',
+        residentType: 'Renting',
+        household: 'Zone 1, Centro · Renting',
+        feeBalance: 0,
+        status: 'Renewal due',
+        validUntil: 'Nov 25, 2026',
+        email: 'mariaclara.santos@canaman.ph',
+        phone: '0918-334-1029',
+        isNew: false
+      },
+      {
+        id: 'RES-10398',
+        firstName: 'Pedro',
+        lastName: 'Penduko',
+        name: 'Pedro Penduko',
+        barangay: 'Dinaga',
+        zone: 'Zone 4, Riverside',
+        residentType: 'Co-resident / Relative',
+        household: 'Zone 4, Riverside · Nakikitira kay Mario Penduko (Sibling / Kapatid)',
+        feeBalance: 50,
+        status: 'Pending ID',
+        validUntil: 'May 31, 2027',
+        email: 'pedro.penduko@canaman.ph',
+        phone: '0920-881-5521',
+        isNew: false
+      },
+      {
+        id: 'RES-10376',
+        firstName: 'Ana',
+        lastName: 'Reyes',
+        name: 'Ana Reyes',
+        barangay: 'Haring',
+        zone: 'Zone 3, Maharlika',
+        residentType: 'Not Renting',
+        household: 'Zone 3, Maharlika · Not Renting',
+        feeBalance: 0,
+        status: 'Active',
+        validUntil: 'Valid: Aug 19, 2027',
+        email: 'ana.reyes@canaman.ph',
+        phone: '0917-902-7743',
+        isNew: false
+      },
+      {
+        id: 'RES-10289',
+        firstName: 'Elena',
+        lastName: 'Gomez',
+        name: 'Elena Gomez',
+        barangay: 'Santa Cruz',
+        zone: 'Zone 5, Sto. Nino',
+        residentType: 'Not Renting',
+        household: 'Zone 5, Sto. Nino · Not Renting',
+        feeBalance: 0,
+        status: 'Active',
+        validUntil: 'Valid: Jan 09, 2028',
+        email: 'elena.gomez@canaman.ph',
+        phone: '0919-640-3188',
+        isNew: false
+      }
+    ];
+
+    function getResidentsList() {
+      let stored = null;
+      try {
+        stored = JSON.parse(localStorage.getItem(RESIDENTS_STORAGE_KEY));
+      } catch (e) {}
+
+      if (!Array.isArray(stored) || stored.length === 0) {
+        localStorage.setItem(RESIDENTS_STORAGE_KEY, JSON.stringify(DEFAULT_RESIDENTS));
+        return [...DEFAULT_RESIDENTS];
+      }
+      return stored;
+    }
+
+    function formatPeso(val) {
+      const num = Number(val) || 0;
+      return '₱' + num.toFixed(2);
+    }
+
+    function renderResidentsTable() {
+      const list = getResidentsList();
+      const search = (document.getElementById('residentSearchInput').value || '').toLowerCase();
+      const statusFilter = document.getElementById('residentStatusFilter').value;
+      const brgyFilter = document.getElementById('residentBarangayFilter').value;
+
+      const activeCount = list.filter(r => r.status === 'Active').length;
+      const pendingCount = list.filter(r => r.status === 'Pending ID' || r.status === 'Renewal due').length;
+      const newCount = list.filter(r => r.isNew).length;
+      const totalFees = list.reduce((sum, r) => sum + (Number(r.feeBalance) || 0), 0);
+      const pct = list.length ? Math.round((activeCount / list.length) * 100) : 0;
+
+      document.getElementById('totalResidentsCount').textContent = list.length;
+      document.getElementById('newResidentsNote').textContent = `+${newCount} newly registered`;
+      document.getElementById('activeResidentsCount').textContent = activeCount;
+      document.getElementById('activePercentNote').textContent = `${pct}% of directory`;
+      document.getElementById('pendingResidentsCount').textContent = pendingCount;
+      document.getElementById('totalFeeBalanceVal').textContent = formatPeso(totalFees);
+      document.getElementById('tableCountSubtitle').textContent = `${list.length} registered residents in directory`;
+
+      const filtered = list.filter(r => {
+        const cleanBrgy = (r.barangay || '').replace(/^Brgy\.\s*/i, '');
+        const matchSearch =
+          (r.name || '').toLowerCase().includes(search) ||
+          (r.id || '').toLowerCase().includes(search) ||
+          cleanBrgy.toLowerCase().includes(search) ||
+          (r.household || '').toLowerCase().includes(search);
+        const matchStatus = statusFilter === 'ALL' || r.status === statusFilter;
+        const matchBrgy = brgyFilter === 'ALL' || cleanBrgy.toLowerCase() === brgyFilter.toLowerCase();
+        return matchSearch && matchStatus && matchBrgy;
+      });
+
+      document.getElementById('showingEntriesText').textContent = `Showing 1–${filtered.length} of ${filtered.length} entries`;
+
+      if (!selectedResidentId && filtered.length > 0) {
+        selectedResidentId = filtered[0].id;
+      }
+
+      const tbody = document.getElementById('residentsTableBody');
+      tbody.innerHTML = filtered.map(r => {
+        const isSelected = selectedResidentId === r.id ? 'active-row' : '';
+        const cleanBrgy = (r.barangay || 'Baras').replace(/^Brgy\.\s*/i, '');
+        const isGreen = r.status === 'Active' || (r.validUntil || '').toLowerCase().startsWith('valid');
+        const pillClass = isGreen ? 'pill-green' : 'pill-amber';
+        const feeNum = Number(r.feeBalance) || 0;
+        const feeDisplay = feeNum > 0
+          ? `<span class="fee-dot"></span><strong>${formatPeso(feeNum)}</strong>`
+          : `<strong>${formatPeso(0)}</strong>`;
+
+        return `
+          <tr class="${isSelected}" onclick="selectResidentRow('${r.id}')">
+            <td class="ref-code">${r.id}</td>
+            <td class="res-name-bold">${r.name}</td>
+            <td>Brgy. ${cleanBrgy}</td>
+            <td>${r.household || 'Zone 1 · Registered Online'}</td>
+            <td>${feeDisplay}</td>
+            <td style="font-weight:700;">${r.status}</td>
+            <td><span class="pill-outline ${pillClass}">${r.validUntil || 'Pending Verification'}</span></td>
+            <td>
+              <div class="row-actions-group">
+                <button type="button" class="btn-act btn-act-edit" onclick="event.stopPropagation(); openProfileFormView('${r.id}')">Edit</button>
+                <button type="button" class="btn-act btn-act-delete" onclick="event.stopPropagation(); deleteResidentById('${r.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      updateBottomPanel(selectedResidentId);
+    }
+
+    function selectResidentRow(id) {
+      selectedResidentId = id;
+      renderResidentsTable();
+    }
+
+    function updateBottomPanel(id) {
+      const list = getResidentsList();
+      const res = list.find(r => r.id === id) || list[0];
+      if (!res) return;
+
+      selectedResidentId = res.id;
+      const cleanBrgy = (res.barangay || 'Baras').replace(/^Brgy\.\s*/i, '');
+
+      document.getElementById('panelTopStatus').textContent = res.status;
+      document.getElementById('panelTopBarangay').textContent = `Brgy. ${cleanBrgy}`;
+      document.getElementById('panelResId').textContent = res.id;
+      document.getElementById('panelResName').textContent = res.name;
+      document.getElementById('panelResContact').textContent = `${res.email || 'resident@canaman.ph'} · ${res.phone || '0917-000-0000'}`;
+      document.getElementById('panelResAddress').textContent = `Brgy. ${cleanBrgy} · ${res.household || 'Zone 1 · Registered Online'}`;
+      document.getElementById('panelStatusNote').textContent = `Current status: ${res.status} · Validity: ${res.validUntil || 'Pending Verification'} · Fee Balance: ${formatPeso(res.feeBalance)}`;
+
+      document.getElementById('btnVerifyActive').onclick = () => {
+        res.status = 'Active';
+        if (!res.validUntil || res.validUntil === 'Pending Verification') {
+          res.validUntil = 'Valid: Dec 31, 2027';
+        }
+        localStorage.setItem(RESIDENTS_STORAGE_KEY, JSON.stringify(list));
+        renderResidentsTable();
+      };
+
+      document.getElementById('btnClearFee').onclick = () => {
+        res.feeBalance = 0;
+        localStorage.setItem(RESIDENTS_STORAGE_KEY, JSON.stringify(list));
+        renderResidentsTable();
+      };
+    }
+
+    function deleteResidentById(id) {
+      const list = getResidentsList();
+      const target = list.find(r => r.id === id);
+      if (!target) return;
+
+      if (confirm(`Are you sure you want to delete ${target.name} (${target.id}) from the resident directory?`)) {
+        const updated = list.filter(r => r.id !== id);
+        localStorage.setItem(RESIDENTS_STORAGE_KEY, JSON.stringify(updated));
+        if (selectedResidentId === id) {
+          selectedResidentId = updated[0]?.id || null;
+        }
+        renderResidentsTable();
+      }
+    }
+
+    function openProfileFormView(editId) {
+      const form = document.getElementById('residentProfileForm');
+      form.reset();
+      document.getElementById('photoPreviewImg').style.display = 'none';
+      document.getElementById('draftDot').style.backgroundColor = '#94a3b8';
+      document.getElementById('draftStatusText').textContent = 'Draft not saved';
+
+      if (editId) {
+        const list = getResidentsList();
+        const res = list.find(r => r.id === editId);
+        if (!res) return;
+
+        document.getElementById('editingResidentId').value = res.id;
+        document.getElementById('formCardHeading').textContent = `Edit resident profile (${res.id})`;
+        document.getElementById('bottomFormKicker').textContent = `PORTFOLIO / RESIDENT DIRECTORY > EDIT RESIDENT (${res.id})`;
+        document.getElementById('bottomFormHeading').textContent = 'Edit resident';
+        document.getElementById('submitProfileBtn').textContent = 'Save changes';
+
+        const parts = (res.name || '').trim().split(' ');
+        document.getElementById('profFirstName').value = res.firstName || parts[0] || '';
+        document.getElementById('profLastName').value = res.lastName || (parts.length > 1 ? parts.slice(1).join(' ') : '');
+        document.getElementById('profPreferredName').value = res.preferredName || '';
+        document.getElementById('profDob').value = res.dob || '';
+        document.getElementById('profEmail').value = res.email || '';
+        document.getElementById('profPhone').value = res.phone || '';
+        document.getElementById('profEmergName').value = res.emergName || '';
+        document.getElementById('profEmergPhone').value = res.emergPhone || '';
+
+        const cleanBrgy = (res.barangay || 'Baras').replace(/^Brgy\.\s*/i, '');
+        document.getElementById('profBarangay').value = cleanBrgy;
+
+        const houseParts = (res.household || '').split('·');
+        document.getElementById('profZone').value = res.zone || (houseParts[0] || '').trim() || 'Zone 1';
+        document.getElementById('profResidentType').value = res.residentType || (houseParts[1] || '').trim() || 'Not Renting';
+        document.getElementById('profMoveIn').value = res.moveInDate || '';
+        document.getElementById('profStatus').value = res.status || 'Active';
+        document.getElementById('profValidity').value = res.validUntil || 'Valid: Dec 31, 2027';
+        document.getElementById('profOpeningBalance').value = (Number(res.feeBalance) || 0).toFixed(2);
+        document.getElementById('profDueDate').value = res.dueDate || '';
+      } else {
+        document.getElementById('editingResidentId').value = '';
+        document.getElementById('formCardHeading').textContent = 'New resident profile';
+        document.getElementById('bottomFormKicker').textContent = 'PORTFOLIO / RESIDENT DIRECTORY > ADD RESIDENT';
+        document.getElementById('bottomFormHeading').textContent = 'Add resident';
+        document.getElementById('submitProfileBtn').textContent = '+ Add resident';
+        document.getElementById('profValidity').value = 'Valid: Dec 31, 2027';
+        document.getElementById('profOpeningBalance').value = '0.00';
+      }
+
+      document.getElementById('directoryListView').style.display = 'none';
+      document.getElementById('profileFormView').classList.add('active');
+      updateFormProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showDirectoryView(e) {
+      if (e) e.preventDefault();
+      document.getElementById('profileFormView').classList.remove('active');
+      document.getElementById('directoryListView').style.display = 'block';
+      renderResidentsTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateFormProgress() {
+      const f1 = document.getElementById('profFirstName').value.trim();
+      const f2 = document.getElementById('profLastName').value.trim();
+      const f3 = document.getElementById('profEmail').value.trim();
+      const f4 = document.getElementById('profPhone').value.trim();
+      const f5 = document.getElementById('profZone').value.trim();
+
+      let step = 1;
+      let pct = 25;
+      if (f1 && f2) { step = 2; pct = 50; }
+      if (f1 && f2 && f3 && f4) { step = 3; pct = 75; }
+      if (f1 && f2 && f3 && f4 && f5) { step = 4; pct = 100; }
+
+      document.getElementById('setupProgressBar').style.width = pct + '%';
+      document.getElementById('setupProgressText').textContent = `${pct}% · Step ${step} of 4`;
+      document.getElementById('formCardSub').textContent = `Fields marked with an asterisk are required · ${pct}% complete`;
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = document.getElementById('photoPreviewImg');
+        img.src = evt.target.result;
+        img.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveResidentDraft() {
+      const draft = {
+        firstName: document.getElementById('profFirstName').value,
+        lastName: document.getElementById('profLastName').value,
+        email: document.getElementById('profEmail').value,
+        phone: document.getElementById('profPhone').value,
+        barangay: document.getElementById('profBarangay').value,
+        zone: document.getElementById('profZone').value
+      };
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+      document.getElementById('draftDot').style.backgroundColor = '#16a34a';
+      document.getElementById('draftStatusText').textContent = 'Draft saved locally';
+    }
+
+    document.getElementById('residentProfileForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const list = getResidentsList();
+      const editId = document.getElementById('editingResidentId').value;
+
+      const firstName = document.getElementById('profFirstName').value.trim();
+      const lastName = document.getElementById('profLastName').value.trim();
+      const fullName = `${firstName} ${lastName}`.trim();
+      const barangay = document.getElementById('profBarangay').value;
+      const zone = document.getElementById('profZone').value.trim() || 'Zone 1';
+      const residentType = document.getElementById('profResidentType').value;
+
+      const payload = {
+        firstName,
+        lastName,
+        preferredName: document.getElementById('profPreferredName').value.trim(),
+        dob: document.getElementById('profDob').value,
+        name: fullName,
+        email: document.getElementById('profEmail').value.trim(),
+        phone: document.getElementById('profPhone').value.trim(),
+        emergName: document.getElementById('profEmergName').value.trim(),
+        emergPhone: document.getElementById('profEmergPhone').value.trim(),
+        barangay,
+        zone,
+        residentType,
+        household: `${zone} · ${residentType}`,
+        moveInDate: document.getElementById('profMoveIn').value,
+        status: document.getElementById('profStatus').value,
+        validUntil: document.getElementById('profValidity').value.trim() || 'Valid: Dec 31, 2027',
+        feeBalance: parseFloat(document.getElementById('profOpeningBalance').value) || 0,
+        dueDate: document.getElementById('profDueDate').value
+      };
+
+      if (editId) {
+        const idx = list.findIndex(r => r.id === editId);
+        if (idx !== -1) {
+          list[idx] = { ...list[idx], ...payload };
+          selectedResidentId = editId;
+        }
+      } else {
+        const newId = 'RES-' + Math.floor(10500 + Math.random() * 8999);
+        list.unshift({
+          id: newId,
+          ...payload,
+          isNew: true
+        });
+        selectedResidentId = newId;
+      }
+
+      localStorage.setItem(RESIDENTS_STORAGE_KEY, JSON.stringify(list));
+      localStorage.removeItem(DRAFT_STORAGE_KEY);
+      showDirectoryView();
+    });
+
+    function exportResidentsCSV() {
+      const list = getResidentsList();
+      const rows = [['Resident ID', 'Name', 'Barangay', 'Occupancy / Household', 'Fee Balance', 'Status', 'Validity']];
+      list.forEach(r => {
+        rows.push([
+          r.id,
+          `"${r.name}"`,
+          `"Brgy. ${(r.barangay || '').replace(/^Brgy\.\s*/i, '')}"`,
+          `"${r.household || ''}"`,
+          (Number(r.feeBalance) || 0).toFixed(2),
+          r.status,
+          `"${r.validUntil || ''}"`
+        ]);
+      });
+      const csv = rows.map(row => row.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'canaman_residents_directory.csv';
+      link.click();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderResidentsTable);
+  </script>
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal of Canaman - Admin E-Request Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Hero + Top Admin Navigation -->
+  <div class="hero-wrapper">
+    <header class="navbar">
+      <a href="dashboard.html" class="nav-brand">
+        <div class="brand-logo">
+          <img src="canaman logo.png" alt="Canaman Seal" onerror="this.style.display='none'">
+        </div>
+        <span>Municipal of Canaman - E-Request Portal</span>
+        <span class="admin-tag">Admin</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="dashboard.html" class="nav-link active">Home</a>
+        <a href="documents.html" class="nav-link">Requests</a>
+        <a href="residents.html" class="nav-link">Residents</a>
+        <a href="payments.html" class="nav-link">Payments</a>
+        <a href="reports.html" class="nav-link">Reports</a>
+
+        <a href="documents.html" class="notif-icon-btn" title="View Document Queue">
+          <span class="notif-dot"></span>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </a>
+
+        <a href="index.html" class="btn-logout-pill">Sign Out</a>
+      </nav>
+    </header>
+
+    <div class="hero-container">
+      <h1 class="hero-title">E-Request</h1>
+      <p class="hero-desc">
+        Manage municipal and barangay document requests online, verify resident requirements, and release approved documents at the office.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="documents.html" class="btn-hero-primary">Review document requests</a>
+        <a href="residents.html" class="btn-hero-secondary">Manage residents</a>
+      </div>
+
+      <!-- Subtle Geometric Pattern on Right -->
+      <div class="hero-watermark" aria-hidden="true">
+        <div class="wm-block-lines">
+          <div class="wm-line"></div>
+          <div class="wm-line"></div>
+          <div class="wm-line"></div>
+          <div class="wm-line"></div>
+        </div>
+        <div class="wm-block-solid"></div>
+        <div class="wm-block-solid"></div>
+        <div class="wm-block-lines">
+          <div class="wm-line"></div>
+          <div class="wm-line"></div>
+          <div class="wm-line"></div>
+          <div class="wm-line"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="page-container">
+
+    <!-- Overlapping Top 3 KPI Cards + 6 Workspace Quick Links -->
+    <section class="top-overlap">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Requests processed</span>
+            <span class="stat-circle-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 12h-6l-2 3h-4l-2-3H2"/>
+                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+              </svg>
+            </span>
+          </div>
+          <div class="stat-number" id="statProcessed">12,4k+</div>
+          <div class="stat-sub" id="statQueueSub">since the portal launched</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Average turnaround</span>
+            <span class="stat-circle-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+          </div>
+          <div class="stat-number">2 days</div>
+          <div class="stat-sub">from submission to release</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-label">Active accounts</span>
+            <span class="stat-circle-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+          </div>
+          <div class="stat-number">8.1k+</div>
+          <div class="stat-sub">residents and businesses</div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <a href="documents.html" class="quick-card">
+          <div class="quick-title-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            <span>Document Queue</span>
+          </div>
+          <p class="quick-sub">Review submitted forms, IDs, and requirements.</p>
+        </a>
+
+        <a href="residents.html" class="quick-card">
+          <div class="quick-title-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M22 12h-6l-2 3h-4l-2-3H2"/>
+              <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+            </svg>
+            <span>Resident Records</span>
+          </div>
+          <p class="quick-sub">Verify resident accounts across 24 barangays.</p>
+        </a>
+
+        <a href="announcements.html" class="quick-card">
+          <div class="quick-title-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span>Office Hours &amp; Advisories</span>
+          </div>
+          <p class="quick-sub">Mon–Fri, 8:00 AM to 5:00 PM schedule updates.</p>
+        </a>
+
+        <a href="officials.html" class="quick-card">
+          <div class="quick-title-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            <span>Municipal Offices</span>
+          </div>
+          <p class="quick-sub">Manage signatories, offices, and hotlines.</p>
+        </a>
+
+        <a href="payments.html" class="quick-card">
+          <div class="quick-title-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>Payments &amp; Verification</span>
+          </div>
+          <p class="quick-sub">Confirm GCash/Maya references and walk-in fees.</p>
+        </a>
+
+        <a href="reports.html" class="quick-card">
+          <div class="quick-title-row">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="20" x2="18" y2="10"/>
+              <line x1="12" y1="20" x2="12" y2="4"/>
+              <line x1="6" y1="20" x2="6" y2="14"/>
+            </svg>
+            <span>Reports &amp; Analytics</span>
+          </div>
+          <p class="quick-sub">View Canaman digital services issuance logs.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: POPULAR SERVICES (Admin Document Categories) -->
+    <section class="content-section">
+      <p class="section-eyebrow">POPULAR SERVICES</p>
+      <h2 class="section-heading">Manage municipal &amp; barangay requests</h2>
+      <p class="section-desc">
+        Select a document category to review pending applications, verify resident details, and issue official releases.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <div class="service-icon-sq">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <span class="service-pill">Popular</span>
+            </div>
+            <h3 class="card-oswald-title">Building permit</h3>
+            <p class="card-body-text">
+              Review building permit applications and update municipal engineering review stages.
+            </p>
+          </div>
+          <a href="documents.html" class="service-action-link">
+            <span>Manage queue</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <div class="service-icon-sq">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </div>
+              <span class="service-pill">Fast track</span>
+            </div>
+            <h3 class="card-oswald-title">Barangay clearance</h3>
+            <p class="card-body-text">
+              Process barangay clearances for travel, employment, or business registration purposes.
+            </p>
+          </div>
+          <a href="documents.html" class="service-action-link">
+            <span>Manage queue</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <div class="service-icon-sq">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <span class="service-pill">Community</span>
+            </div>
+            <h3 class="card-oswald-title">Marriage certificate</h3>
+            <p class="card-body-text">
+              Verify and issue certified copies of marriage records from the local civil registry.
+            </p>
+          </div>
+          <a href="documents.html" class="service-action-link">
+            <span>Manage queue</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <div class="service-icon-sq">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <line x1="18" y1="20" x2="18" y2="10"/>
+                  <line x1="12" y1="20" x2="12" y2="4"/>
+                  <line x1="6" y1="20" x2="6" y2="14"/>
+                </svg>
+              </div>
+              <span class="service-pill">Business</span>
+            </div>
+            <h3 class="card-oswald-title">Business permit</h3>
+            <p class="card-body-text">
+              Approve new or renewed business permit applications and verify BPLO clearances.
+            </p>
+          </div>
+          <a href="documents.html" class="service-action-link">
+            <span>Manage queue</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <div class="service-icon-sq">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="7" cy="17" r="2"/>
+                  <circle cx="17" cy="17" r="2"/>
+                  <path d="M5 17H3v-6l2-5h9l4 5h3v6h-2"/>
+                </svg>
+              </div>
+              <span class="service-pill">Transport</span>
+            </div>
+            <h3 class="card-oswald-title">Tricycle franchise</h3>
+            <p class="card-body-text">
+              Review new or renewed tricycle franchise documents and update release schedules.
+            </p>
+          </div>
+          <a href="documents.html" class="service-action-link">
+            <span>Manage queue</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <div class="service-icon-sq">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </div>
+              <span class="service-pill">Resident</span>
+            </div>
+            <h3 class="card-oswald-title">Certificate of residency</h3>
+            <p class="card-body-text">
+              Issue certificates of residency for school enrollment, employment, or government requirements.
+            </p>
+          </div>
+          <a href="documents.html" class="service-action-link">
+            <span>Manage queue</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 6-STEP PROCESS -->
+    <section class="content-section">
+      <p class="section-eyebrow">HOW PROCESSING WORKS</p>
+      <h2 class="section-heading">A simpler way to process municipal services</h2>
+      <p class="section-desc">
+        Review incoming submissions, verify resident requirements, approve payments, and notify residents when documents are ready for release.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-badge-circle">1</div>
+          <h3 class="card-oswald-title">Verify resident account</h3>
+          <p class="card-body-text">
+            Confirm registered resident details, barangay address, and valid government ID records.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge-circle">2</div>
+          <h3 class="card-oswald-title">Review service queue</h3>
+          <p class="card-body-text">
+            Filter incoming Municipal and Barangay requests by office, priority level, or date filed.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge-circle">3</div>
+          <h3 class="card-oswald-title">Check request details</h3>
+          <p class="card-body-text">
+            Validate stated purpose, preferred release mode, and uploaded supporting attachments.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge-circle">4</div>
+          <h3 class="card-oswald-title">Update processing stage</h3>
+          <p class="card-body-text">
+            Move requests from submitted to under review or approved so residents see real-time progress.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge-circle">5</div>
+          <h3 class="card-oswald-title">Approve &amp; release document</h3>
+          <p class="card-body-text">
+            Generate official digital certificates or prepare signed copies for office window pickup.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge-circle">6</div>
+          <h3 class="card-oswald-title">Notify applicant</h3>
+          <p class="card-body-text">
+            Send status updates so residents know immediately when their document is ready for pickup.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: WHY ADMIN & STAFF USE E-REQUEST -->
+    <section class="content-section">
+      <p class="section-eyebrow">WHY OFFICES USE E-REQUEST</p>
+      <h2 class="section-heading">Built for faster, clearer, and more reliable service</h2>
+      <p class="section-desc">
+        The portal helps municipal and barangay staff process document requests and manage resident records efficiently.
+      </p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="check-badge-circle">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 class="card-oswald-title">24/7 queue intake</h3>
+          <p class="card-body-text">
+            Accept online submissions anytime and organize daily office processing from your workstation.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="check-badge-circle">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 class="card-oswald-title">Clear requirements</h3>
+          <p class="card-body-text">
+            Verify complete resident requirements upfront before printing, reducing window delays.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="check-badge-circle">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 class="card-oswald-title">Faster follow-up</h3>
+          <p class="card-body-text">
+            Automatically inform residents when a request is approved, needs correction, or is ready for pickup.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="check-badge-circle">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 class="card-oswald-title">Role-based admin control</h3>
+          <p class="card-body-text">
+            Dedicated administrative tools for document issuance, payment confirmation, and official signatories.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="check-badge-circle">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 class="card-oswald-title">History and records</h3>
+          <p class="card-body-text">
+            Audit complete document issuance history, reference numbers, and release logs in one place.
+          </p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="check-badge-circle">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 class="card-oswald-title">Municipal coordination</h3>
+          <p class="card-body-text">
+            Connect all 24 barangay offices with municipal departments for unified resident service.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Official Municipal Footer (Matches Screenshot 1 Bottom) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="canaman logo.png" alt="Canaman Seal" onerror="this.style.display='none'">
+        </div>
+        <div>
+          <p class="footer-brand-name">Municipal of Canaman</p>
+          <p class="footer-brand-sub">E-Request Portal</p>
+        </div>
+      </div>
+
+      <div class="footer-info-item">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <span>725 Municipal Hall Road, Brgy. Dinaga,<br>Canaman, Camarines Sur, 4402</span>
+      </div>
+
+      <div class="footer-info-item">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>+63 (054) 474-8120<br>info@canaman.gov.ph</span>
+      </div>
+
+      <div class="footer-copy">
+        Copyright © 2026 Municipal Portal
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

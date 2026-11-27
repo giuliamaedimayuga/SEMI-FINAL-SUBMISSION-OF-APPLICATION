@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Account Settings | Municipal of Canaman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+<body>
+
+  <!-- Shared 240px Fixed Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <a href="dashboard.html" class="sidebar-brand">
+        <div class="brand-seal">
+          <img src="canaman logo.png" alt="Municipal of Canaman Logo" />
+        </div>
+        <div>
+          <p class="brand-title">Municipal of Canaman</p>
+          <p class="brand-sub">Operations portal</p>
+        </div>
+      </a>
+
+      <p class="workspace-label">Workspace</p>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Home</span>
+          </span>
+        </a>
+
+        <a href="announcements.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Events &amp; Announcement</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Requests</span>
+          </span>
+        </a>
+
+        <a href="officials.html" class="nav-item admin-only-nav">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            <span>Officials</span>
+          </span>
+        </a>
+
+        <a href="residents.html" class="nav-item admin-only-nav">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Residents</span>
+          </span>
+        </a>
+
+        <a href="payments.html" class="nav-item admin-only-nav">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Payments</span>
+          </span>
+        </a>
+
+        <a href="reports.html" class="nav-item admin-only-nav">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Reports</span>
+          </span>
+        </a>
+
+        <a href="documents.html" class="nav-item">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Received Documents</span>
+          </span>
+        </a>
+
+        <a href="profile.html" class="nav-item active">
+          <span class="nav-left">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profile</span>
+          </span>
+          <span class="active-dot"></span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-area">
+    <!-- Top Header Row -->
+    <div class="header-row">
+      <div>
+        <p class="breadcrumb-kicker">Account / Profile &amp; Security</p>
+        <h1 class="page-title">Profile settings</h1>
+        <p class="page-sub">Manage your personal details, official avatar, security password, and portal notifications.</p>
+      </div>
+
+      <div class="header-actions">
+        <a href="dashboard.html" class="btn-outline">Back to Home</a>
+        <button type="button" class="btn-danger-outline" onclick="signOutAccount()">Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Save Status Toast Banner -->
+    <div class="alert-banner" id="profileAlertBanner" role="status">
+      <span id="profileAlertText">Profile changes saved successfully.</span>
+      <button type="button" class="alert-close" onclick="hideAlertBanner()">&times;</button>
+    </div>
+
+    <!-- Two-Column Profile Layout -->
+    <div class="profile-grid">
+      <!-- Left Column: Identity Card & Portal Activity Summary -->
+      <div class="left-stack">
+        <section class="card-panel identity-card">
+          <div class="identity-cover"></div>
+
+          <div class="identity-body">
+            <div class="avatar-wrapper">
+              <div class="avatar-circle" id="avatarDisplay">
+                <span id="avatarInitials">MA</span>
+                <img id="avatarPreviewImg" src="" alt="Profile Photo" style="display:none;" />
+              </div>
+              <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(this)" />
+            </div>
+
+            <div class="identity-meta">
+              <span class="role-pill" id="profileRoleBadge">Administrator</span>
+              <h2 class="identity-name" id="displayFullName">Municipal Administrator</h2>
+              <p class="identity-sub" id="displayPositionSub">Office of the Municipal Mayor · Canaman, Camarines Sur</p>
+            </div>
+
+            <div class="avatar-btn-row">
+              <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('avatarFileInput').click()">Change Photo</button>
+              <button type="button" class="btn-ghost btn-sm" id="btnRemovePhoto" onclick="removeAvatarPhoto()" style="display:none;">Remove</button>
+            </div>
+
+            <div class="identity-info-list">
+              <div class="info-row">
+                <span class="info-label">Account ID</span>
+                <span class="info-val" id="displayAccountId">USR-2026-001</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Barangay</span>
+                <span class="info-val" id="displayBarangay">Brgy. Dinaga (Poblacion)</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email Address</span>
+                <span class="info-val" id="displayEmail">admin@canaman.gov.ph</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Verification</span>
+                <span class="verified-tag">Verified Account</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account Activity & Quick Metrics -->
+        <section class="card-panel">
+          <h3 class="section-heading">Portal Activity Summary</h3>
+          <p class="section-sub">Live count synced with your workspace records</p>
+
+          <div class="mini-stats-grid">
+            <div class="mini-stat-box">
+              <span class="mini-stat-num" id="statRequestsCount">0</span>
+              <span class="mini-stat-label" id="statRequestsLabel">Requests Handled</span>
+            </div>
+            <div class="mini-stat-box">
+              <span class="mini-stat-num" id="statCompletedCount">0</span>
+              <span class="mini-stat-label">Completed Docs</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Personal Info Form, Security & Notifications -->
+      <div class="right-stack">
+        <!-- Personal & Office Details Form -->
+        <section class="card-panel">
+          <div class="card-head-row">
+            <div>
+              <h3 class="section-heading">Personal &amp; Contact Information</h3>
+              <p class="section-sub">Keep your contact details updated for official notices and document releases.</p>
+            </div>
+          </div>
+
+          <form id="profileDetailsForm">
+            <div class="fields-2col">
+              <div class="f-group">
+                <label class="f-label" for="inputFullName">Full Name *</label>
+                <input type="text" id="inputFullName" class="f-control" required />
+              </div>
+
+              <div class="f-group">
+                <label class="f-label" for="inputPosition">Designation / Occupation *</label>
+                <input type="text" id="inputPosition" class="f-control" placeholder="e.g. Municipal Administrator or Resident" required />
+              </div>
+            </div>
+
+            <div class="fields-2col">
+              <div class="f-group">
+                <label class="f-label" for="inputEmail">Email Address *</label>
+                <input type="email" id="inputEmail" class="f-control" required />
+              </div>
+
+              <div class="f-group">
+                <label class="f-label" for="inputPhone">Mobile Number *</label>
+                <input type="tel" id="inputPhone" class="f-control" placeholder="+63 9XX XXX XXXX" required />
+              </div>
+            </div>
+
+            <div class="fields-2col">
+              <div class="f-group">
+                <label class="f-label" for="inputBarangay">Barangay *</label>
+                <select id="inputBarangay" class="f-control">
+                  <option value="Baras">Brgy. Baras</option>
+                  <option value="Del Rosario">Brgy. Del Rosario</option>
+                  <option value="Dinaga">Brgy. Dinaga</option>
+                  <option value="Fundado">Brgy. Fundado</option>
+                  <option value="Haring">Brgy. Haring</option>
+                  <option value="Iquin">Brgy. Iquin</option>
+                  <option value="Linaga">Brgy. Linaga</option>
+                  <option value="Mangayawan">Brgy. Mangayawan</option>
+                  <option value="Palo">Brgy. Palo</option>
+                  <option value="Pangpang">Brgy. Pangpang</option>
+                  <option value="Poro">Brgy. Poro</option>
+                  <option value="San Agustin">Brgy. San Agustin</option>
+                  <option value="San Francisco">Brgy. San Francisco</option>
+                  <option value="San Jose East">Brgy. San Jose East</option>
+                  <option value="San Jose West">Brgy. San Jose West</option>
+                  <option value="San Juan">Brgy. San Juan</option>
+                  <option value="San Mateo">Brgy. San Mateo</option>
+                  <option value="San Nicolas">Brgy. San Nicolas</option>
+                  <option value="San Roque">Brgy. San Roque</option>
+                  <option value="San Vicente">Brgy. San Vicente</option>
+                  <option value="Santa Cruz">Brgy. Santa Cruz</option>
+                  <option value="Santa Teresita">Brgy. Santa Teresita</option>
+                  <option value="Sua">Brgy. Sua</option>
+                  <option value="Talidtid">Brgy. Talidtid</option>
+                </select>
+              </div>
+
+              <div class="f-group">
+                <label class="f-label" for="inputAddress">Street / Purok Address</label>
+                <input type="text" id="inputAddress" class="f-control" placeholder="Zone / Street, Canaman, Camarines Sur" />
+              </div>
+            </div>
+
+            <div class="form-actions-end">
+              <button type="button" class="btn-outline" onclick="loadProfilePage()">Reset</button>
+              <button type="submit" class="btn-primary">Save Profile Changes</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Security & Password Card -->
+        <section class="card-panel">
+          <div class="card-head-row">
+            <div>
+              <h3 class="section-heading">Password &amp; Account Security</h3>
+              <p class="section-sub">Update your portal password to keep your account protected.</p>
+            </div>
+          </div>
+
+          <form id="passwordSecurityForm">
+            <div class="fields-3col">
+              <div class="f-group">
+                <label class="f-label" for="currPassword">Current Password *</label>
+                <input type="password" id="currPassword" class="f-control" placeholder="••••••••" required />
+              </div>
+
+              <div class="f-group">
+                <label class="f-label" for="newPassword">New Password *</label>
+                <input type="password" id="newPassword" class="f-control" placeholder="Min. 6 characters" minlength="6" required />
+              </div>
+
+              <div class="f-group">
+                <label class="f-label" for="confirmPassword">Confirm New Password *</label>
+                <input type="password" id="confirmPassword" class="f-control" placeholder="Re-enter password" minlength="6" required />
+              </div>
+            </div>
+
+            <div class="form-actions-end">
+              <button type="submit" class="btn-outline">Update Password</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Notification Preferences Card -->
+        <section class="card-panel">
+          <div class="card-head-row">
+            <div>
+              <h3 class="section-heading">Notification Preferences</h3>
+              <p class="section-sub">Choose how you receive updates on document requests and municipal announcements.</p>
+            </div>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <div>
+                <p class="toggle-title">Document Request Status Alerts</p>
+                <p class="toggle-desc">Receive notifications when a request is approved, scheduled for pickup, or completed.</p>
+              </div>
+              <input type="checkbox" id="prefDocAlerts" class="switch-input" checked onchange="saveNotificationPrefs()" />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <p class="toggle-title">Payment &amp; Official Receipt Confirmations</p>
+                <p class="toggle-desc">Send instant confirmation whenever a GCash, Maya, or treasury payment is verified.</p>
+              </div>
+              <input type="checkbox" id="prefPayAlerts" class="switch-input" checked onchange="saveNotificationPrefs()" />
+            </label>
+
+            <label class="toggle-row">
+              <div>
+                <p class="toggle-title">Municipal Events &amp; Advisories Digest</p>
+                <p class="toggle-desc">Stay informed about health caravans, clean-up drives, and barangay announcements.</p>
+              </div>
+              <input type="checkbox" id="prefEventAlerts" class="switch-input" checked onchange="saveNotificationPrefs()" />
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const CURRENT_USER_KEY = 'erequest_current_user';
+    const USERS_LIST_KEY = 'erequest_users';
+    const ADMIN_PROFILE_KEY = 'canaman_admin_profile_v1';
+    const RESIDENTS_KEY = 'erequest_directory_residents_v4';
+    const DOCS_KEY = 'erequest_shared_documents';
+
+    function getActiveProfile() {
+      let sessionUser = null;
+      try {
+        sessionUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY));
+      } catch (e) {}
+
+      let adminProfile = {};
+      try {
+        adminProfile = JSON.parse(localStorage.getItem(ADMIN_PROFILE_KEY)) || {};
+      } catch (e) {}
+
+      if (sessionUser && sessionUser.role === 'resident') {
+        return {
+          role: 'resident',
+          accountId: sessionUser.id || 'RES-2026-104',
+          fullName: sessionUser.fullName || 'Resident User',
+          position: sessionUser.occupation || 'Registered Resident',
+          email: sessionUser.email || 'resident@canaman.gov.ph',
+          phone: sessionUser.phone || '+63 917 555 0192',
+          barangay: (sessionUser.barangay || 'Baras').replace(/^Brgy\.\s*/i, ''),
+          address: sessionUser.address || 'Zone 2, Canaman, Camarines Sur',
+          avatar: sessionUser.avatar || '',
+          prefs: sessionUser.prefs || { doc: true, pay: true, events: true }
+        };
+      }
+
+      return {
+        role: 'admin',
+        accountId: adminProfile.accountId || 'ADM-2026-001',
+        fullName: adminProfile.fullName || (sessionUser && sessionUser.fullName) || 'Municipal Administrator',
+        position: adminProfile.position || 'Operations & e-Request Administrator',
+        email: adminProfile.email || (sessionUser && sessionUser.email) || 'admin@canaman.gov.ph',
+        phone: adminProfile.phone || '+63 918 442 8810',
+        barangay: (adminProfile.barangay || 'Dinaga').replace(/^Brgy\.\s*/i, ''),
+        address: adminProfile.address || 'Municipal Hall Compound, Dinaga, Canaman',
+        avatar: adminProfile.avatar || '',
+        prefs: adminProfile.prefs || { doc: true, pay: true, events: true }
+      };
+    }
+
+    function showAlertBanner(message) {
+      const banner = document.getElementById('profileAlertBanner');
+      document.getElementById('profileAlertText').textContent = message;
+      banner.classList.add('show');
+      clearTimeout(window._alertTimer);
+      window._alertTimer = setTimeout(hideAlertBanner, 4000);
+    }
+
+    function hideAlertBanner() {
+      document.getElementById('profileAlertBanner').classList.remove('show');
+    }
+
+    function renderAvatar(profile) {
+      const initials = (profile.fullName || 'MA')
+        .split(' ')
+        .filter(Boolean)
+        .map(w => w[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+
+      const imgEl = document.getElementById('avatarPreviewImg');
+      const initEl = document.getElementById('avatarInitials');
+      const removeBtn = document.getElementById('btnRemovePhoto');
+
+      if (profile.avatar) {
+        imgEl.src = profile.avatar;
+        imgEl.style.display = 'block';
+        initEl.style.display = 'none';
+        removeBtn.style.display = 'inline-flex';
+      } else {
+        imgEl.style.display = 'none';
+        initEl.style.display = 'block';
+        initEl.textContent = initials;
+        removeBtn.style.display = 'none';
+      }
+    }
+
+    function loadProfilePage() {
+      const profile = getActiveProfile();
+      const isResident = profile.role === 'resident';
+
+      // Hide admin-only sidebar items when viewed by a resident
+      document.querySelectorAll('.admin-only-nav').forEach(el => {
+        el.style.display = isResident ? 'none' : 'flex';
+      });
+
+      // Populate Identity Card
+      document.getElementById('profileRoleBadge').textContent = isResident ? 'Verified Resident' : 'Administrator';
+      document.getElementById('displayFullName').textContent = profile.fullName;
+      document.getElementById('displayPositionSub').textContent = `${profile.position} · Canaman, Camarines Sur`;
+      document.getElementById('displayAccountId').textContent = profile.accountId;
+      document.getElementById('displayBarangay').textContent = `Brgy. ${profile.barangay}`;
+      document.getElementById('displayEmail').textContent = profile.email;
+      renderAvatar(profile);
+
+      // Populate Form Fields
+      document.getElementById('inputFullName').value = profile.fullName;
+      document.getElementById('inputPosition').value = profile.position;
+      document.getElementById('inputEmail').value = profile.email;
+      document.getElementById('inputPhone').value = profile.phone;
+      document.getElementById('inputBarangay').value = profile.barangay;
+      document.getElementById('inputAddress').value = profile.address;
+
+      // Populate Notification Checkboxes
+      document.getElementById('prefDocAlerts').checked = profile.prefs.doc !== false;
+      document.getElementById('prefPayAlerts').checked = profile.prefs.pay !== false;
+      document.getElementById('prefEventAlerts').checked = profile.prefs.events !== false;
+
+      // Populate Live Activity Summary
+      let docs = [];
+      try { docs = JSON.parse(localStorage.getItem(DOCS_KEY)) || []; } catch (e) {}
+
+      if (isResident) {
+        const myDocs = docs.filter(d => (d.residentName || '').toLowerCase() === profile.fullName.toLowerCase());
+        const doneDocs = myDocs.filter(d => d.status === 'Completed' || d.status === 'Ready for Pickup');
+        document.getElementById('statRequestsLabel').textContent = 'My Requests';
+        document.getElementById('statRequestsCount').textContent = myDocs.length;
+        document.getElementById('statCompletedCount').textContent = doneDocs.length;
+      } else {
+        const doneDocs = docs.filter(d => d.status === 'Completed' || d.status === 'Ready for Pickup');
+        document.getElementById('statRequestsLabel').textContent = 'Total Portal Requests';
+        document.getElementById('statRequestsCount').textContent = docs.length;
+        document.getElementById('statCompletedCount').textContent = doneDocs.length;
+      }
+    }
+
+    function persistProfileUpdates(updatedFields) {
+      const current = getActiveProfile();
+      const merged = { ...current, ...updatedFields };
+
+      // Update current session user
+      let sessionUser = {};
+      try { sessionUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY)) || {}; } catch (e) {}
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({
+        ...sessionUser,
+        role: merged.role,
+        fullName: merged.fullName,
+        email: merged.email,
+        phone: merged.phone,
+        barangay: merged.barangay,
+        address: merged.address,
+        occupation: merged.position,
+        avatar: merged.avatar,
+        prefs: merged.prefs
+      }));
+
+      if (merged.role === 'admin') {
+        localStorage.setItem(ADMIN_PROFILE_KEY, JSON.stringify(merged));
+      } else {
+        // Sync resident user list & directory
+        const users = JSON.parse(localStorage.getItem(USERS_LIST_KEY) || '[]');
+        const uIdx = users.findIndex(u => u.email === current.email);
+        if (uIdx !== -1) {
+          users[uIdx] = { ...users[uIdx], fullName: merged.fullName, email: merged.email, phone: merged.phone, barangay: merged.barangay };
+          localStorage.setItem(USERS_LIST_KEY, JSON.stringify(users));
+        }
+
+        const dir = JSON.parse(localStorage.getItem(RESIDENTS_KEY) || '[]');
+        const rIdx = dir.findIndex(r => (r.name || '').toLowerCase() === current.fullName.toLowerCase());
+        if (rIdx !== -1) {
+          dir[rIdx].name = merged.fullName;
+          dir[rIdx].email = merged.email;
+          dir[rIdx].phone = merged.phone;
+          dir[rIdx].barangay = merged.barangay;
+          localStorage.setItem(RESIDENTS_KEY, JSON.stringify(dir));
+        }
+      }
+    }
+
+    // Handle Profile Form Submit
+    document.getElementById('profileDetailsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      persistProfileUpdates({
+        fullName: document.getElementById('inputFullName').value.trim(),
+        position: document.getElementById('inputPosition').value.trim(),
+        email: document.getElementById('inputEmail').value.trim(),
+        phone: document.getElementById('inputPhone').value.trim(),
+        barangay: document.getElementById('inputBarangay').value,
+        address: document.getElementById('inputAddress').value.trim()
+      });
+      loadProfilePage();
+      showAlertBanner('Your profile and contact information have been updated.');
+    });
+
+    // Handle Avatar Upload
+    function handleAvatarUpload(input) {
+      if (!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          persistProfileUpdates({ avatar: e.target.result });
+          loadProfilePage();
+          showAlertBanner('Profile photo updated.');
+        } catch (err) {
+          alert('Image is too large to save locally. Please choose a smaller photo.');
+        }
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
+    function removeAvatarPhoto() {
+      persistProfileUpdates({ avatar: '' });
+      loadProfilePage();
+      showAlertBanner('Profile photo removed.');
+    }
+
+    // Handle Password Update
+    document.getElementById('passwordSecurityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('newPassword').value;
+      const confirmPass = document.getElementById('confirmPassword').value;
+
+      if (newPass !== confirmPass) {
+        alert('New password and confirmation password do not match.');
+        return;
+      }
+
+      const profile = getActiveProfile();
+      const users = JSON.parse(localStorage.getItem(USERS_LIST_KEY) || '[]');
+      const uIdx = users.findIndex(u => u.email === profile.email);
+      if (uIdx !== -1) {
+        users[uIdx].password = newPass;
+        localStorage.setItem(USERS_LIST_KEY, JSON.stringify(users));
+      }
+
+      this.reset();
+      showAlertBanner('Account password updated successfully.');
+    });
+
+    // Save Notification Preferences
+    function saveNotificationPrefs() {
+      persistProfileUpdates({
+        prefs: {
+          doc: document.getElementById('prefDocAlerts').checked,
+          pay: document.getElementById('prefPayAlerts').checked,
+          events: document.getElementById('prefEventAlerts').checked
+        }
+      });
+      showAlertBanner('Notification preferences saved.');
+    }
+
+    function signOutAccount() {
+      localStorage.removeItem(CURRENT_USER_KEY);
+      window.location.href = 'login.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', loadProfilePage);
+  </script>
+</body>
+</html>

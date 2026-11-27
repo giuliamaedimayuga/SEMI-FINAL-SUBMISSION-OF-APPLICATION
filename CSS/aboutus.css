@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #0f172a;
+  background-color: #ffffff;
+  line-height: 1.5;
+  padding: 2rem 5% 4rem 5%;
+}
+
+.page-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.hero-outer-card {
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2.75rem;
+  background-color: #ffffff;
+}
+
+.hero-banner {
+  position: relative;
+  border-radius: 12px;
+  padding: 3.25rem 3rem 4rem 3rem;
+  overflow: hidden;
+  background-color: #f1f5f9;
+  margin-bottom: 1.35rem;
+}
+
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../aboutus.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.78) 0%, rgba(255, 255, 255, 0.9) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.eyebrow-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #334155;
+  margin-bottom: 0.85rem;
+}
+
+.hero-headline {
+  font-family: 'Anton', sans-serif;
+  font-size: 2.75rem;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.hero-paragraph {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.65;
+  max-width: 660px;
+}
+
+.btn-home-pill {
+  display: inline-block;
+  background-color: #0b5ed7;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.65rem 1.85rem;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.btn-home-pill:hover {
+  background-color: #094bb0;
+}
+
+.two-col-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.section-heading {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.85rem;
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin-bottom: 1.75rem;
+}
+
+.responsibilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.resp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.resp-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #0b5ed7;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.resp-text {
+  font-size: 0.86rem;
+  color: #1e293b;
+  line-height: 1.55;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.image-info-outer {
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 0.85rem;
+  background-color: #ffffff;
+}
+
+.image-info-inner {
+  position: relative;
+  border-radius: 10px;
+  padding: 1.5rem 1.35rem;
+  overflow: hidden;
+  background-color: #f8fafc;
+}
+
+.image-info-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../aboutus.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  z-index: 0;
+}
+
+.image-info-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 252, 0.9) 100%);
+  z-index: 1;
+}
+
+.image-info-content {
+  position: relative;
+  z-index: 2;
+}
+
+.card-micro-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 0.35rem;
+}
+
+.card-anton-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.015em;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.card-body-copy {
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.scope-heading {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.18;
+  letter-spacing: 0.015em;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+}
+
+.scope-box {
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  background-color: #ffffff;
+}
+
+.scope-box-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.015em;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+
+.scope-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.scope-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.icon-in {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background-color: #166534;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.icon-out {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  background-color: #b45309;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .two-col-layout {
+    grid-template-columns: 1fr;
+  }
+  .hero-banner {
+    padding: 2.25rem 1.5rem 2.75rem 1.5rem;
+  }
+  .hero-headline {
+    font-size: 2.1rem;
+  }
+}
